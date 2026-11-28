@@ -414,8 +414,12 @@ function setupHorizontalScroll() {
 function setupLogsPreview() {
   const screen = document.querySelector(".logs-screen");
   const DESIGN_WIDTH = 1320;
+  // Scales the screen to the card width and centers it vertically when there is space left.
   const fit = () => {
-    screen.style.transform = `scale(${screen.parentElement.clientWidth / DESIGN_WIDTH})`;
+    const card = screen.parentElement;
+    const scale = card.clientWidth / DESIGN_WIDTH;
+    const offsetY = Math.max(0, (card.clientHeight - screen.offsetHeight * scale) / 2);
+    screen.style.transform = `translateY(${offsetY}px) scale(${scale})`;
   };
   fit();
   window.addEventListener("resize", fit);
@@ -483,6 +487,30 @@ function setupScrollHighlights() {
   update();
 }
 
+function setupThemeToggle() {
+  const button = document.querySelector(".theme-toggle");
+  const root = document.documentElement;
+  const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const currentTheme = () => root.dataset.theme || (systemPrefersDark.matches ? "dark" : "light");
+
+  const showIcon = () => {
+    const isDark = currentTheme() === "dark";
+    button.classList.toggle("is-dark", isDark);
+    button.setAttribute("aria-label", isDark ? "Mudar para o tema claro" : "Mudar para o tema escuro");
+  };
+
+  button.addEventListener("click", () => {
+    const nextTheme = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = nextTheme;
+    localStorage.setItem("theme", nextTheme);
+    showIcon();
+  });
+
+  systemPrefersDark.addEventListener("change", showIcon);
+  showIcon();
+}
+
+setupThemeToggle();
 setupHeroGlow();
 setupHeroCursorTour();
 setupLogsPreview();

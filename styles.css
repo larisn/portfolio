@@ -54,9 +54,41 @@ a:focus-visible {
   position: absolute;
   top: 0;
   left: 0;
+  right: 0;
   z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 22px max(5vw, 16px) 22px calc(max(5vw, 16px) + var(--hero-offset));
   line-height: 0;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: light-dark(rgba(255, 255, 255, 0.72), rgba(15, 15, 18, 0.72));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.theme-toggle:hover {
+  border-color: var(--yellow-dark);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--yellow-dark);
+  outline-offset: 3px;
+}
+.theme-toggle .icon-moon,
+.theme-toggle.is-dark .icon-sun {
+  display: none;
+}
+.theme-toggle.is-dark .icon-moon {
+  display: block;
 }
 .logo-bar svg {
   display: block;
@@ -925,13 +957,8 @@ a:focus-visible {
 .case-cover[data-case="webhooks"] .reveal-layer {
   --grid-line: light-dark(rgba(20, 20, 24, 0.03), rgba(255, 255, 255, 0.025));
 }
-.case-cover[data-case="workflow"],
-.case-cover[data-case="workflow"] .reveal-layer {
-  background-image: radial-gradient(
-    light-dark(rgba(20, 20, 24, 0.07), rgba(255, 255, 255, 0.035)) 1px,
-    transparent 1px
-  );
-  background-size: 14px 14px;
+.case-cover[data-case="workflow"] {
+  background-image: none;
 }
 .case-cover .reveal-layer.code-layer {
   background: #16161c;
@@ -1249,6 +1276,9 @@ a:focus-visible {
   padding: 0;
 }
 .logs-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 1320px;
   transform-origin: 0 0;
   padding: 44px 48px;
@@ -2102,4 +2132,9 @@ a:focus-visible {
   color: #ffd392;
   border-radius: 99px;
   padding: 1px 7px;
+}
+@media (max-width: 860px) {
+  .code-layer pre {
+    font-size: 9.5px;
+  }
 }
