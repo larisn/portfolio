@@ -1255,9 +1255,15 @@ a:focus-visible {
     aspect-ratio: 4/3.3;
   }
   .lens-ring {
-    width: 160px;
-    height: 160px;
-    margin: -80px 0 0 -80px;
+    width: 112px;
+    height: 112px;
+    margin: -56px 0 0 -56px;
+  }
+  .lens-ring span {
+    font-size: 11px;
+  }
+  .code-layer pre {
+    font-size: 11px;
   }
 }
 @media (max-width: 560px) {

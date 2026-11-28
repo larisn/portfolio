@@ -1,5 +1,6 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOBILE_BREAKPOINT = 860;
+const MOBILE_LENS_RADIUS = 56;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const isMobileLayout = () => window.innerWidth <= MOBILE_BREAKPOINT;
@@ -433,7 +434,7 @@ function setupCodeLens() {
   const ring = card.querySelector(".lens-ring");
 
   const moveLens = (x, y) => {
-    const radius = window.innerWidth < MOBILE_BREAKPOINT ? 80 : 110;
+    const radius = window.innerWidth < MOBILE_BREAKPOINT ? MOBILE_LENS_RADIUS : 110;
     codeLayer.style.clipPath = `circle(${radius}px at ${x}px ${y}px)`;
     ring.style.transform = `translate(${x}px, ${y}px)`;
   };
@@ -451,15 +452,63 @@ function setupCodeLens() {
     codeLayer.style.clipPath = "circle(0 at 50% 50%)";
   });
 
-  // On touch screens the lens drifts on its own.
+  // On touch screens the lens drifts on its own until a finger takes over.
   if (window.matchMedia("(hover: hover)").matches || prefersReducedMotion) return;
   card.classList.add("is-active");
+
+  const RESUME_DELAY = 1500;
   let angle = Math.random() * 6;
+  let lastTouchTime = 0;
+  let lens = { x: card.clientWidth / 2, y: card.clientHeight / 2 };
+
+  // Dragging starts only when the finger lands on the lens, so the page still scrolls everywhere else.
+  const GRAB_MARGIN = 16;
+  let isDragging = false;
+
+  const touchPoint = (touch) => {
+    const bounds = card.getBoundingClientRect();
+    return { x: touch.clientX - bounds.left, y: touch.clientY - bounds.top };
+  };
+
+  card.addEventListener(
+    "touchstart",
+    (event) => {
+      const point = touchPoint(event.touches[0]);
+      isDragging = Math.hypot(point.x - lens.x, point.y - lens.y) <= MOBILE_LENS_RADIUS + GRAB_MARGIN;
+      if (isDragging) lastTouchTime = Date.now();
+    },
+    { passive: true },
+  );
+
+  card.addEventListener(
+    "touchmove",
+    (event) => {
+      if (!isDragging) return;
+      event.preventDefault();
+      lens = touchPoint(event.touches[0]);
+      lastTouchTime = Date.now();
+      moveLens(lens.x, lens.y);
+    },
+    { passive: false },
+  );
+
+  const stopDragging = () => {
+    isDragging = false;
+  };
+  card.addEventListener("touchend", stopDragging);
+  card.addEventListener("touchcancel", stopDragging);
+
   setInterval(() => {
+    if (Date.now() - lastTouchTime < RESUME_DELAY) return;
     angle += 0.03;
     const width = card.clientWidth;
     const height = card.clientHeight;
-    moveLens(width / 2 + Math.cos(angle) * width * 0.28, height / 2 + Math.sin(angle * 1.3) * height * 0.22);
+    const target = {
+      x: width / 2 + Math.cos(angle) * width * 0.28,
+      y: height / 2 + Math.sin(angle * 1.3) * height * 0.22,
+    };
+    lens = { x: lens.x + (target.x - lens.x) * 0.08, y: lens.y + (target.y - lens.y) * 0.08 };
+    moveLens(lens.x, lens.y);
   }, 40);
 }
 
