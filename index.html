@@ -193,7 +193,7 @@
                   </div>
                 </div>
                 <div class="case-info">
-                  <small>Onboarding</small>
+                  <small>User Onboarding</small>
                   <h3>Onboarding guiado para novos clientes</h3>
                   <dl class="case-details">
                     <dt>Desafio</dt>
@@ -206,7 +206,7 @@
                   </dl>
                   <ul class="case-tags">
                     <li>Discovery</li>
-                    <li>Mapeamento de fluxo</li>
+                    <li>User Flow</li>
                     <li>Prototipação</li>
                   </ul>
                 </div>
@@ -248,8 +248,8 @@
                   </div>
                 </div>
                 <div class="case-info">
-                  <small>Independência</small>
-                  <h3>Logs de webhook para o próprio cliente</h3>
+                  <small>Self-service</small>
+                  <h3>Logs de webhook para consulta do cliente</h3>
                   <dl class="case-details">
                     <dt>Desafio</dt>
                     <dd>
@@ -263,7 +263,7 @@
                     </dd>
                   </dl>
                   <ul class="case-tags">
-                    <li>Autonomia do cliente</li>
+                    <li>Self-service</li>
                     <li>Prototipação</li>
                     <li>Interface</li>
                   </ul>
@@ -311,10 +311,12 @@
                 </div>
                 <div class="case-info">
                   <small>UX Research</small>
-                  <h3>Pesquisa contínua com clientes B2B</h3>
+                  <h3>Pesquisa contínua com clientes</h3>
                   <dl class="case-details">
                     <dt>Desafio</dt>
-                    <dd>Feedbacks de 18 clientes dispersos entre pesquisas, apresentações e treinamentos.</dd>
+                    <dd>
+                      Feedbacks de 18 clientes B2B dispersos entre pesquisas, apresentações e treinamentos.
+                    </dd>
                     <dt>Resultado</dt>
                     <dd>
                       Cada dor avaliada para definir o melhor caminho: automatizar, virar produto ou corrigir
@@ -323,157 +325,115 @@
                   </dl>
                   <ul class="case-tags">
                     <li>Entrevistas</li>
-                    <li>Síntese</li>
+                    <li>Síntese de insights</li>
                     <li>Priorização</li>
                   </ul>
                 </div>
               </article>
               <article class="case">
-                <div class="case-cover" data-case="workflow">
+                <div class="case-cover" data-case="framing">
                   <div class="cover-layer">
-                    <div class="cover cover-workflow">
-                      <div class="dot-canvas"></div>
-                      <div class="progress-chip">
-                        <span class="status-dot"></span>Etapas concluídas<em>4/4</em>
-                      </div>
-                      <svg
-                        class="connections"
-                        viewBox="0 0 100 100"
-                        preserveAspectRatio="none"
-                        fill="none"
-                        stroke="#b9b5ac"
-                        stroke-width="1.8"
-                        vector-effect="non-scaling-stroke"
-                      >
-                        <path d="M14 46 L32 46" vector-effect="non-scaling-stroke"></path>
-                        <path d="M32 46 C44 46,42 24,55 24" vector-effect="non-scaling-stroke"></path>
-                        <path d="M32 46 C44 46,42 68,55 68" vector-effect="non-scaling-stroke"></path>
-                        <path d="M55 24 C68 24,66 46,80 46" vector-effect="non-scaling-stroke"></path>
-                        <path d="M55 68 C68 68,66 46,80 46" vector-effect="non-scaling-stroke"></path></svg
-                      ><span class="branch-label" style="left: 43%; top: 29%">sim</span
-                      ><span class="branch-label" style="left: 43%; top: 63%">não</span>
-                      <div class="flow-node" style="left: 14%; top: 46%">
-                        <div class="node-box is-trigger is-active" style="--icon-color: #e8890c">
-                          <svg viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6z"></path></svg
-                          ><span class="check">✓</span>
+                    <div class="cover cover-framing">
+                      <div class="framing-board">
+                        <div class="request-card" data-step>
+                          <small>Pedido do cliente</small>
+                          <p>“Quero receber um e-mail a cada atualização”</p>
                         </div>
-                        <div class="node-label">Gatilho<small>novo pedido</small></div>
-                      </div>
-                      <div class="flow-node" style="left: 32%; top: 46%">
-                        <div class="node-box is-active" style="--icon-color: #7c6cf0">
-                          <svg viewBox="0 0 24 24">
-                            <path d="M5 12h5M10 12c4 0 4-6 9-6M10 12c4 0 4 6 9 6"></path>
-                            <circle cx="5" cy="12" r="1.5"></circle></svg
-                          ><span class="check">✓</span>
+                        <div class="framing-question" data-step>
+                          <span class="question">Para quê?</span
+                          ><span class="answer">Saber quando algo trava</span>
                         </div>
-                        <div class="node-label">Condição<small>regra do cliente</small></div>
-                      </div>
-                      <div class="flow-node" style="left: 55%; top: 24%">
-                        <div class="node-box" style="--icon-color: #2f7cf6">
-                          <svg viewBox="0 0 24 24">
-                            <rect x="3.5" y="6" width="17" height="12" rx="2"></rect>
-                            <path d="m4 7 8 6 8-6"></path></svg
-                          ><span class="check">✓</span>
+                        <div class="framing-question" data-step>
+                          <span class="question">Quando isso importa?</span
+                          ><span class="answer">Só quando dá problema</span>
                         </div>
-                        <div class="node-label">Notificar<small>e-mail ao time</small></div>
-                      </div>
-                      <div class="flow-node" style="left: 55%; top: 68%">
-                        <div class="node-box" style="--icon-color: #1f9d63">
-                          <svg viewBox="0 0 24 24">
-                            <path d="M19 9a7 7 0 0 0-12-2.5L5 8M5 15a7 7 0 0 0 12 2.5l2-1.5"></path>
-                            <path d="M5 4v4h4M19 20v-4h-4"></path></svg
-                          ><span class="check">✓</span>
+                        <div class="framing-result" data-step>
+                          <div>
+                            <small>Dor real</small>
+                            <p>Não deixar passar um problema no meio de tantas atualizações</p>
+                          </div>
+                          <div class="is-solution">
+                            <small>Solução proposta</small>
+                            <p>Alerta só quando algo dá errado, com o próximo passo</p>
+                          </div>
                         </div>
-                        <div class="node-label">Atualizar<small>status no sistema</small></div>
-                      </div>
-                      <div class="flow-node" style="left: 80%; top: 46%">
-                        <div class="node-box" style="--icon-color: var(--text)">
-                          <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="8"></circle>
-                            <path d="m8.5 12 2.5 2.5 4.5-5"></path></svg
-                          ><span class="check">✓</span>
-                        </div>
-                        <div class="node-label">Concluir<small>fim do fluxo</small></div>
                       </div>
                     </div>
                   </div>
                 </div>
                 <div class="case-info">
-                  <small>Adoção de produto</small>
-                  <h3>Adoção do uso de workflows</h3>
+                  <small>Problem Framing</small>
+                  <h3>Entender o pedido por trás do pedido</h3>
                   <dl class="case-details">
                     <dt>Desafio</dt>
                     <dd>
-                      Configurações antes feitas em várias telas passaram a ser feitas no modelo de workflow,
-                      e os clientes precisavam aprender o novo processo.
+                      Um cliente pediu uma funcionalidade específica, mas o pedido não explicava qual problema
+                      ele queria resolver.
                     </dd>
                     <dt>Resultado</dt>
                     <dd>
-                      Apresentações e treinamentos conduzidos com os clientes, e análise de feedbacks para
-                      identificar oportunidades de melhoria no fluxo.
+                      Investigação da necessidade real, que levou a uma solução mais simples do que a pedida
+                      inicialmente.
                     </dd>
                   </dl>
                   <ul class="case-tags">
-                    <li>Treinamentos</li>
-                    <li>Feedback</li>
-                    <li>Adoção</li>
+                    <li>Entrevista</li>
+                    <li>Definição de problema</li>
+                    <li>Simplificação</li>
                   </ul>
                 </div>
               </article>
               <article class="case">
-                <div class="case-cover is-yellow" data-case="integration">
+                <div class="case-cover is-yellow" data-case="usability">
                   <div class="cover-layer">
-                    <div class="cover cover-integration">
-                      <div class="panel panel-card">
-                        <div class="panel-header">
-                          <b>Teste de integração</b
-                          ><span class="test-status" style="background: #e8f6ee; color: #1d6b43"
-                            >aprovado</span
+                    <div class="cover cover-usability">
+                      <div class="session-pill"><i></i>Gravando<span class="timer">14:13</span></div>
+                      <div class="task-pill">Tarefa: compartilhar a visualização só com a Ana</div>
+                      <div class="prototype-screen">
+                        <div class="screen-header">
+                          <b>Minha visualização</b
+                          ><span class="share-button">Compartilhar<i class="click">1</i></span>
+                        </div>
+                        <div class="saved-columns">
+                          <span>Nome</span><span>Status</span><span>Responsável</span><span>Prazo</span>
+                        </div>
+                        <div class="share-panel">
+                          <small>Quem pode usar esta visualização?</small>
+                          <span class="share-option"
+                            ><i class="radio-dot"></i>Somente eu<i class="click">2</i></span
                           >
-                        </div>
-                        <div class="system-flow">
-                          <span>Origem</span><i></i><span>API</span><i></i><span>Destino</span>
-                        </div>
-                        <div class="test-step">
-                          <span class="step-icon is-ok">✓</span>Requisição enviada<em>0,4 s</em>
-                        </div>
-                        <div class="test-step">
-                          <span class="step-icon is-ok">✓</span>Dados recebidos e validados<em>0,6 s</em>
-                        </div>
-                        <div class="test-step">
-                          <span class="step-icon is-ok">✓</span>Evento processado no destino<em>1,8 s</em>
-                        </div>
-                        <div class="test-step">
-                          <span class="step-icon is-ok">✓</span>Retorno de status · corrigido e retestado<em
-                            >2,1 s</em
+                          <span class="share-option"
+                            ><i class="radio-dot"></i>Todos da equipe<i class="click">3</i></span
                           >
-                        </div>
-                        <div class="test-step">
-                          <span class="step-icon is-ok">✓</span>Integração liberada para uso<em></em>
+                          <span class="missing-option"
+                            ><i class="radio-dot"></i>Escolher pessoas<i class="click is-hot">4</i
+                            ><em class="hesitation">essa opção não existia</em></span
+                          >
                         </div>
                       </div>
+                      <div class="user-quote">“Como eu compartilho só com uma pessoa?”</div>
                     </div>
                   </div>
                 </div>
                 <div class="case-info">
-                  <small>Integrações</small>
-                  <h3>Testes de integração ponta a ponta</h3>
+                  <small>Usability Testing</small>
+                  <h3>Teste de usabilidade com o usuário</h3>
                   <dl class="case-details">
                     <dt>Desafio</dt>
                     <dd>
-                      Assegurar que toda nova integração estivesse validada antes de ser liberada para o
-                      cliente.
+                      Entender se um novo fluxo era claro para o cliente antes de seguir para o
+                      desenvolvimento.
                     </dd>
                     <dt>Resultado</dt>
                     <dd>
-                      Integrações validadas ponta a ponta antes do go-live, garantindo um início de operação
-                      confiável.
+                      Pontos de confusão identificados no uso do protótipo e ajustados antes da entrega para a
+                      engenharia.
                     </dd>
                   </dl>
                   <ul class="case-tags">
-                    <li>Testes</li>
-                    <li>Validação</li>
-                    <li>Homologação</li>
+                    <li>Protótipo funcional</li>
+                    <li>Observação</li>
+                    <li>Iteração</li>
                   </ul>
                 </div>
               </article>
@@ -1350,9 +1310,9 @@
           <div>
             <b>Abbiamo · Product Designer</b>
             <p>
-              Implantação e acompanhamento de clientes B2B, com pesquisa junto às operações, onboardings e
-              treinamentos. Feedbacks de produto e usabilidade transformados em melhorias priorizadas com
-              Produto e Engenharia, do protótipo à validação das entregas.
+              Pesquisa das dores de usuários B2B e mapeamento de jornadas para identificar fricções na
+              experiência, com desenho de fluxos e soluções, testes e acompanhamento para identificar
+              melhorias no produto.
             </p>
           </div>
         </div>

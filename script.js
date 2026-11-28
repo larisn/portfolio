@@ -191,56 +191,55 @@ const caseAnimations = {
     }
   },
 
-  async workflow(cover, isRunning) {
-    const nodes = [...cover.querySelectorAll(".flow-node .node-box")];
-    const progress = cover.querySelector(".progress-chip em");
-    let takeSecondBranch = false;
+  async framing(cover, isRunning) {
+    const steps = [...cover.querySelectorAll("[data-step]")];
 
     while (isRunning()) {
-      nodes.forEach((node) => node.classList.add("is-idle"));
-      progress.textContent = "0/4";
-
-      const path = [0, 1, takeSecondBranch ? 3 : 2, 4];
-      for (const [step, index] of path.entries()) {
-        if (!isRunning()) return;
-        nodes[index].classList.remove("is-idle");
-        nodes[index].classList.add("is-running");
-        await wait(480);
-        nodes[index].classList.remove("is-running");
-        progress.textContent = `${step + 1}/4`;
-      }
-
-      takeSecondBranch = !takeSecondBranch;
-      await wait(900);
-    }
-  },
-
-  async integration(cover, isRunning) {
-    const steps = [...cover.querySelectorAll(".test-step")];
-    const status = cover.querySelector(".test-status");
-
-    while (isRunning()) {
-      steps.forEach((step) => {
-        const icon = step.querySelector(".step-icon");
-        icon.className = "step-icon is-waiting";
-        icon.textContent = "";
-        step.classList.add("is-dimmed");
-      });
-      status.textContent = "testando…";
-      status.style.cssText = "background:#fff3de;color:#8a5a00";
+      steps.forEach((step) => step.classList.add("is-hidden"));
+      await wait(400);
 
       for (const step of steps) {
         if (!isRunning()) return;
-        const icon = step.querySelector(".step-icon");
-        icon.className = "step-icon is-loading";
-        step.classList.remove("is-dimmed");
-        await wait(520);
-        icon.className = "step-icon is-ok";
-        icon.textContent = "✓";
+        step.classList.remove("is-hidden");
+        await wait(900);
+      }
+      await wait(2600);
+    }
+  },
+  async usability(cover, isRunning) {
+    const clicks = [...cover.querySelectorAll(".click")];
+    const notes = [".hesitation", ".user-quote"].map((selector) => cover.querySelector(selector));
+    const timer = cover.querySelector(".timer");
+    const hide = (element) => element.classList.add("is-hidden");
+    const show = (element) => element.classList.remove("is-hidden");
+
+    // The recording timer keeps counting while the session plays.
+    let seconds = 14 * 60 + 13;
+    const showTime = () => {
+      const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+      timer.textContent = `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+    };
+    const clock = setInterval(() => {
+      if (!isRunning()) return clearInterval(clock);
+      seconds++;
+      showTime();
+    }, 1000);
+
+    while (isRunning()) {
+      [...clicks, ...notes].forEach(hide);
+      await wait(500);
+
+      for (const click of clicks) {
+        if (!isRunning()) return;
+        show(click);
+        await wait(click.classList.contains("is-hot") ? 900 : 550);
       }
 
-      status.textContent = "aprovado";
-      status.style.cssText = "background:#e8f6ee;color:#1d6b43";
+      for (const note of notes) {
+        if (!isRunning()) return;
+        show(note);
+        await wait(900);
+      }
       await wait(2200);
     }
   },
