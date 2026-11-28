@@ -411,14 +411,16 @@ function setupHorizontalScroll() {
 /* ---------- Prototype ---------- */
 
 function setupLogsPreview() {
-  const screen = document.querySelector(".logs-screen");
+  const screens = document.querySelectorAll(".logs-screen");
   const DESIGN_WIDTH = 1320;
-  // Scales the screen to the card width and centers it vertically when there is space left.
+  // Scales each screen to its card width and centers it vertically when there is space left.
   const fit = () => {
-    const card = screen.parentElement;
-    const scale = card.clientWidth / DESIGN_WIDTH;
-    const offsetY = Math.max(0, (card.clientHeight - screen.offsetHeight * scale) / 2);
-    screen.style.transform = `translateY(${offsetY}px) scale(${scale})`;
+    screens.forEach((screen) => {
+      const card = screen.parentElement;
+      const scale = card.clientWidth / DESIGN_WIDTH;
+      const offsetY = Math.max(0, (card.clientHeight - screen.offsetHeight * scale) / 2);
+      screen.style.transform = `translateY(${offsetY}px) scale(${scale})`;
+    });
   };
   fit();
   window.addEventListener("resize", fit);
@@ -509,11 +511,15 @@ function setupThemeToggle() {
   showIcon();
 }
 
-setupThemeToggle();
-setupHeroGlow();
-setupHeroCursorTour();
-setupLogsPreview();
-setupCodeLens();
-setupHorizontalScroll();
-setupCaseAnimations();
-setupScrollHighlights();
+const runWhenPresent = (selector, setup) => {
+  if (document.querySelector(selector)) setup();
+};
+
+runWhenPresent(".theme-toggle", setupThemeToggle);
+runWhenPresent("#home", setupHeroGlow);
+runWhenPresent("#home", setupHeroCursorTour);
+runWhenPresent(".logs-screen", setupLogsPreview);
+runWhenPresent("#prototype", setupCodeLens);
+runWhenPresent("#practice", setupHorizontalScroll);
+runWhenPresent("#cases", setupCaseAnimations);
+runWhenPresent("#timeline", setupScrollHighlights);
