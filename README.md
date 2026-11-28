@@ -34,7 +34,6 @@ Para o desenvolvimento deste site utilizei as seguintes tecnologias:
 * CSS
 * JavaScript
 * Figma
-* Vercel
 
 ---
 
