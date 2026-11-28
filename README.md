@@ -1,6 +1,6 @@
 
 <h1 align="center">
-<img src="assets/img/icon/favicon.svg" width="50px"><br>Portfólio - larisn
+<img src="assets/favicon.svg" width="50px"><br>Portfólio - larisn
 </h1>
 <br>
 
@@ -28,13 +28,13 @@
 ## ✨ Seções
 O site possui sete partes:
 
-- **Home:** Nessa parte é uma breve apresentação do site.
-- **Serviços:** Apresento alguns dos serviços que ofereço.
-- **Trabalhos:** Apresento alguns dos meus projetos com link direto para eles.
-- **Sobre mim:** Essa seção fala um pouco sobre mim.
-- **Perspectiva:** Essa seção fala sobre alguns valores que levo pra vida.
-- **Contato:** Possui um formulário de contato para entrar em contato diretamente comigo.
-- **Submissão do formulário:** Possui uma página de feedback ao usuário ao enviar o formulário de contato.
+- **Home:** Apresentação como Product Designer, com cards animados que simulam um arquivo de design em andamento.
+- **Na prática:** Situações reais da rotina de produto, com desafio e resultado de cada uma. Os cards rolam na horizontal e as capas se animam conforme a navegação.
+- **Do problema à solução:** O processo de trabalho, da pesquisa com usuários à evolução contínua do produto.
+- **Validar antes de construir:** Como a base em desenvolvimento ajuda a validar soluções, com uma lente que revela o código por trás da interface.
+- **Tecnologias:** Faixa animada com as ferramentas e tecnologias que uso.
+- **Trajetória:** Linha do tempo com experiências e formação.
+- **Contato:** E-mail e links para LinkedIn e GitHub.
 <br>
 
 ---
@@ -44,10 +44,10 @@ O site possui sete partes:
 Para o desenvolvimento deste site utilizei as seguintes tecnologias:
 
 * HTML
-* Sass
+* CSS
 * JavaScript
-* AOS
 * Figma
+* Vercel
 
 ---
 

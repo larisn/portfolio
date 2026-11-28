@@ -1,0 +1,492 @@
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MOBILE_BREAKPOINT = 860;
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const isMobileLayout = () => window.innerWidth <= MOBILE_BREAKPOINT;
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+/* ---------- Hero ---------- */
+
+function setupHeroGlow() {
+  const hero = document.getElementById("home");
+  const glow = document.getElementById("grid-glow");
+
+  hero.addEventListener("pointermove", (event) => {
+    const bounds = hero.getBoundingClientRect();
+    glow.style.setProperty("--mouse-x", `${event.clientX - bounds.left}px`);
+    glow.style.setProperty("--mouse-y", `${event.clientY - bounds.top}px`);
+  });
+}
+
+function setupHeroCursorTour() {
+  const hero = document.getElementById("home");
+  const cursor = hero.querySelector(".hero-cursor");
+  const find = (selector) => hero.querySelector(`.hero-canvas ${selector}`);
+
+  const tagsCard = find(".card-tags");
+  const synthesisCard = find(".card-synthesis");
+  const commentCard = find(".card-comment");
+  const frameCard = find(".card-frame");
+  const toggleCard = find(".card-toggle");
+  const comment = commentCard.querySelector("p");
+  const commentText = comment.textContent;
+
+  if (prefersReducedMotion) {
+    [synthesisCard, frameCard, toggleCard].forEach((card) => card.classList.add("is-active"));
+    return;
+  }
+
+  const isVisible = (element) => element && element.offsetParent !== null;
+
+  const moveCursorTo = async (element) => {
+    const heroBounds = hero.getBoundingClientRect();
+    const target = element.getBoundingClientRect();
+    cursor.style.left = `${target.right - heroBounds.left - target.width * 0.25}px`;
+    cursor.style.top = `${target.bottom - heroBounds.top - target.height * 0.3}px`;
+    await wait(1150);
+    cursor.classList.add("is-clicking");
+    await wait(140);
+    cursor.classList.remove("is-clicking");
+  };
+
+  const typeComment = async () => {
+    comment.textContent = "";
+    for (let length = 1; length <= commentText.length; length++) {
+      comment.textContent = commentText.slice(0, length);
+      await wait(38);
+    }
+  };
+
+  const resetCards = () => {
+    [tagsCard, synthesisCard, frameCard, toggleCard].forEach((card) => card.classList.remove("is-active"));
+  };
+
+  comment.textContent = "";
+
+  (async () => {
+    await wait(900);
+
+    while (true) {
+      if (isVisible(tagsCard)) {
+        await moveCursorTo(tagsCard);
+        tagsCard.classList.add("is-active");
+        await wait(900);
+        tagsCard.classList.remove("is-active");
+      }
+      if (isVisible(commentCard)) {
+        await moveCursorTo(commentCard);
+        await typeComment();
+        await wait(700);
+      }
+      if (isVisible(synthesisCard)) {
+        await moveCursorTo(synthesisCard);
+        synthesisCard.classList.add("is-active");
+        await wait(1500);
+      }
+      if (isVisible(frameCard)) {
+        await moveCursorTo(frameCard);
+        frameCard.classList.add("is-active");
+        await wait(1500);
+      }
+      if (isVisible(toggleCard)) {
+        await moveCursorTo(toggleCard);
+        toggleCard.classList.add("is-active");
+        await wait(2200);
+      }
+
+      resetCards();
+      comment.textContent = "";
+      await wait(400);
+    }
+  })();
+}
+
+/* ---------- Case cover animations ---------- */
+
+const caseAnimations = {
+  async onboarding(cover, isRunning) {
+    const options = [...cover.querySelectorAll(".option")];
+    const progressLabels = cover.querySelectorAll(".progress-meta span");
+    const progressFill = cover.querySelector(".progress-track i");
+    const steps = cover.querySelectorAll(".wizard-steps span");
+    const stages = [
+      ["Etapa 1 de 3", "34%"],
+      ["Etapa 2 de 3", "67%"],
+      ["Etapa 3 de 3", "100%"],
+    ];
+    let stage = 0;
+
+    while (isRunning()) {
+      for (let i = 0; i < options.length && isRunning(); i++) {
+        options.forEach((option) => option.classList.remove("is-active"));
+        options[i].classList.add("is-active");
+        await wait(650);
+      }
+      if (!isRunning()) return;
+
+      stage = (stage + 1) % stages.length;
+      const [label, percentage] = stages[stage];
+      progressLabels[0].textContent = label;
+      progressLabels[1].textContent = `${percentage} concluído`;
+      progressFill.style.width = percentage;
+      steps.forEach((step, index) => step.classList.toggle("is-done", index <= stage));
+      await wait(500);
+    }
+  },
+
+  async webhooks(cover, isRunning) {
+    const resendButton = cover.querySelector(".button-primary");
+    const statusBadge = cover.querySelector(".badge.success");
+    const executionBadge = cover.querySelector(".badge.automatic");
+    const duration = cover.querySelectorAll(".fields > div")[5].querySelector("span");
+
+    while (isRunning()) {
+      resendButton.classList.add("is-pressed");
+      await wait(260);
+      resendButton.classList.remove("is-pressed");
+
+      executionBadge.textContent = "Manual";
+      statusBadge.className = "badge pending";
+      statusBadge.textContent = "Reenviando…";
+      await wait(1100);
+      if (!isRunning()) return;
+
+      statusBadge.className = "badge success pop";
+      statusBadge.textContent = "Sucesso · 200";
+      duration.textContent = `${200 + Math.round(Math.random() * 180)} ms`;
+      cover
+        .querySelector(".cover")
+        .insertAdjacentHTML("beforeend", '<div class="toast"><span>✓</span>Webhook reenviado</div>');
+      await wait(2000);
+      cover.querySelector(".toast")?.remove();
+      await wait(500);
+    }
+  },
+
+  async research(cover, isRunning) {
+    const notes = [...cover.querySelectorAll(".sticky-note")];
+    const matchBar = cover.querySelector(".match-bar i");
+    const insight = cover.querySelector(".insight");
+    const insightText = insight.querySelector("small");
+    const describe = (count) => `${count} de 4 clientes conferem os dados fora do produto`;
+
+    while (isRunning()) {
+      matchBar.style.width = "0%";
+      insightText.textContent = describe(0);
+      insight.classList.remove("pop");
+
+      for (let i = 0; i < notes.length && isRunning(); i++) {
+        notes[i].classList.add("is-lifted");
+        await wait(420);
+        notes[i].classList.remove("is-lifted");
+        if (i < 3) {
+          matchBar.style.width = `${25 * (i + 1)}%`;
+          insightText.textContent = describe(i + 1);
+        }
+      }
+      if (!isRunning()) return;
+
+      insight.classList.add("pop");
+      await wait(2200);
+    }
+  },
+
+  async workflow(cover, isRunning) {
+    const nodes = [...cover.querySelectorAll(".flow-node .node-box")];
+    const progress = cover.querySelector(".progress-chip em");
+    let takeSecondBranch = false;
+
+    while (isRunning()) {
+      nodes.forEach((node) => node.classList.add("is-idle"));
+      progress.textContent = "0/4";
+
+      const path = [0, 1, takeSecondBranch ? 3 : 2, 4];
+      for (const [step, index] of path.entries()) {
+        if (!isRunning()) return;
+        nodes[index].classList.remove("is-idle");
+        nodes[index].classList.add("is-running");
+        await wait(480);
+        nodes[index].classList.remove("is-running");
+        progress.textContent = `${step + 1}/4`;
+      }
+
+      takeSecondBranch = !takeSecondBranch;
+      await wait(900);
+    }
+  },
+
+  async integration(cover, isRunning) {
+    const steps = [...cover.querySelectorAll(".test-step")];
+    const status = cover.querySelector(".test-status");
+
+    while (isRunning()) {
+      steps.forEach((step) => {
+        const icon = step.querySelector(".step-icon");
+        icon.className = "step-icon is-waiting";
+        icon.textContent = "";
+        step.classList.add("is-dimmed");
+      });
+      status.textContent = "testando…";
+      status.style.cssText = "background:#fff3de;color:#8a5a00";
+
+      for (const step of steps) {
+        if (!isRunning()) return;
+        const icon = step.querySelector(".step-icon");
+        icon.className = "step-icon is-loading";
+        step.classList.remove("is-dimmed");
+        await wait(520);
+        icon.className = "step-icon is-ok";
+        icon.textContent = "✓";
+      }
+
+      status.textContent = "aprovado";
+      status.style.cssText = "background:#e8f6ee;color:#1d6b43";
+      await wait(2200);
+    }
+  },
+};
+
+function setupCaseAnimations() {
+  const covers = [...document.querySelectorAll("#cases .case-cover")];
+  const pinWrapper = document.querySelector(".pin-wrapper");
+
+  const players = covers.map((cover) => {
+    const layer = cover.querySelector(".cover-layer");
+    const initialMarkup = layer.innerHTML;
+    const animation = caseAnimations[cover.dataset.case];
+    let runId = 0;
+
+    return {
+      start() {
+        if (prefersReducedMotion || !animation) return;
+        const currentRun = ++runId;
+        cover.classList.add("is-playing");
+        animation(layer, () => currentRun === runId);
+      },
+      stop() {
+        runId++;
+        cover.classList.remove("is-playing");
+        layer.innerHTML = initialMarkup;
+      },
+    };
+  });
+
+  let activeIndex = -1;
+  let hoveredIndex = -1;
+  let frameRequested = false;
+
+  const play = (index) => {
+    if (index === activeIndex) return;
+    if (activeIndex >= 0) players[activeIndex].stop();
+    activeIndex = index;
+    if (index >= 0) players[index].start();
+  };
+
+  // Plays the visible cover closest to a focus point that moves left to right with the scroll.
+  const playCoverInFocus = () => {
+    frameRequested = false;
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    const section = pinWrapper.parentElement.getBoundingClientRect();
+    const pinTop = parseFloat(pinWrapper.style.top) || 0;
+    const scrollProgress = clamp(
+      (pinTop - section.top) / Math.max(1, section.height - pinWrapper.offsetHeight),
+      0,
+      1,
+    );
+    const focusX = viewportWidth * (0.2 + 0.6 * scrollProgress);
+
+    let closestIndex = -1;
+    let closestDistance = Infinity;
+
+    covers.forEach((cover, index) => {
+      const rect = cover.getBoundingClientRect();
+      const visibleWidth = Math.max(0, Math.min(rect.right, viewportWidth) - Math.max(rect.left, 0));
+      const visibleHeight = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0));
+      if ((visibleWidth * visibleHeight) / (rect.width * rect.height) < 0.55) return;
+
+      const distance =
+        Math.abs(rect.left + rect.width / 2 - focusX) +
+        Math.abs(rect.top + rect.height / 2 - viewportHeight / 2);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    play(closestIndex);
+  };
+
+  const requestUpdate = () => {
+    if (frameRequested || hoveredIndex >= 0) return;
+    frameRequested = true;
+    requestAnimationFrame(playCoverInFocus);
+  };
+
+  covers.forEach((cover, index) => {
+    cover.addEventListener("mouseenter", () => {
+      hoveredIndex = index;
+      play(index);
+    });
+    cover.addEventListener("mouseleave", () => {
+      hoveredIndex = -1;
+      playCoverInFocus();
+    });
+  });
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  playCoverInFocus();
+}
+
+/* ---------- Horizontal scroll ---------- */
+
+function setupHorizontalScroll() {
+  const section = document.getElementById("practice");
+  const pinWrapper = section.querySelector(".pin-wrapper");
+  const track = document.getElementById("track");
+  const trackEnd = track.querySelector(".track-end");
+  const covers = [...document.querySelectorAll("#cases .case-cover")];
+  const COVER_DESIGN_HEIGHT = 340;
+  const TOP_GAP = 24;
+  let pinTop = 0;
+
+  // Short covers scale their content down instead of cropping it.
+  const fitCovers = () => {
+    covers.forEach((cover) => {
+      const scale = cover.clientHeight / COVER_DESIGN_HEIGHT;
+      cover.classList.toggle("is-scaled", scale < 1);
+      if (scale < 1) cover.style.setProperty("--cover-scale", scale.toFixed(3));
+      else cover.style.removeProperty("--cover-scale");
+    });
+  };
+
+  const scrollableWidth = () =>
+    Math.max(0, trackEnd.offsetLeft + trackEnd.offsetWidth - track.parentElement.clientWidth);
+
+  const updateTrackPosition = () => {
+    if (isMobileLayout()) return;
+    const maxOffset = scrollableWidth();
+    const progress = clamp((pinTop - section.getBoundingClientRect().top) / (maxOffset || 1), 0, 1);
+    // Round to whole device pixels so text stays sharp.
+    const offset = Math.round(progress * maxOffset * window.devicePixelRatio) / window.devicePixelRatio;
+    track.style.transform = `translateX(${-offset}px)`;
+  };
+
+  const updateLayout = () => {
+    if (isMobileLayout()) {
+      section.style.height = "";
+      pinWrapper.style.top = "";
+      return;
+    }
+
+    section.classList.remove("is-compact");
+    pinTop = 0;
+
+    // On short screens, pin the section so the covers keep a small gap from the top.
+    if (pinWrapper.offsetHeight > window.innerHeight) {
+      const alignCoversToTop = () => {
+        const coverOffset = covers[0].getBoundingClientRect().top - pinWrapper.getBoundingClientRect().top;
+        pinTop = Math.min(0, TOP_GAP - coverOffset);
+      };
+      alignCoversToTop();
+      if (pinTop + pinWrapper.offsetHeight > window.innerHeight + 2) {
+        section.classList.add("is-compact");
+        alignCoversToTop();
+      }
+    }
+
+    pinWrapper.style.top = `${pinTop}px`;
+    section.style.height = `${scrollableWidth() + pinWrapper.offsetHeight}px`;
+    updateTrackPosition();
+  };
+
+  fitCovers();
+  updateLayout();
+  window.addEventListener("resize", fitCovers);
+  window.addEventListener("resize", updateLayout);
+  window.addEventListener("scroll", updateTrackPosition, { passive: true });
+  new ResizeObserver(updateLayout).observe(track);
+}
+
+/* ---------- Prototype ---------- */
+
+function setupLogsPreview() {
+  const screen = document.querySelector(".logs-screen");
+  const DESIGN_WIDTH = 1320;
+  const fit = () => {
+    screen.style.transform = `scale(${screen.parentElement.clientWidth / DESIGN_WIDTH})`;
+  };
+  fit();
+  window.addEventListener("resize", fit);
+}
+
+// A lens that follows the pointer and reveals the code behind the interface.
+function setupCodeLens() {
+  const card = document.getElementById("prototype");
+  const codeLayer = card.querySelector(".reveal-layer");
+  const ring = card.querySelector(".lens-ring");
+
+  const moveLens = (x, y) => {
+    const radius = window.innerWidth < MOBILE_BREAKPOINT ? 80 : 110;
+    codeLayer.style.clipPath = `circle(${radius}px at ${x}px ${y}px)`;
+    ring.style.transform = `translate(${x}px, ${y}px)`;
+  };
+
+  card.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = card.getBoundingClientRect();
+    card.classList.add("is-active");
+    moveLens(event.clientX - bounds.left, event.clientY - bounds.top);
+  });
+
+  card.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    card.classList.remove("is-active");
+    codeLayer.style.clipPath = "circle(0 at 50% 50%)";
+  });
+
+  // On touch screens the lens drifts on its own.
+  if (window.matchMedia("(hover: hover)").matches || prefersReducedMotion) return;
+  card.classList.add("is-active");
+  let angle = Math.random() * 6;
+  setInterval(() => {
+    angle += 0.03;
+    const width = card.clientWidth;
+    const height = card.clientHeight;
+    moveLens(width / 2 + Math.cos(angle) * width * 0.28, height / 2 + Math.sin(angle * 1.3) * height * 0.22);
+  }, 40);
+}
+
+/* ---------- Process and timeline ---------- */
+
+function setupScrollHighlights() {
+  const timeline = document.getElementById("timeline");
+  const timelineProgress = document.getElementById("timeline-progress");
+  const process = document.getElementById("process");
+
+  const highlightVisible = (container, selector) => {
+    container.querySelectorAll(selector).forEach((item) => {
+      item.classList.toggle("is-active", item.getBoundingClientRect().top < window.innerHeight * 0.7);
+    });
+  };
+
+  const update = () => {
+    const bounds = timeline.getBoundingClientRect();
+    const progress = clamp((window.innerHeight * 0.7 - bounds.top) / bounds.height, 0, 1);
+    timelineProgress.style.height = `${progress * 100}%`;
+    highlightVisible(timeline, ".timeline-item");
+    highlightVisible(process, ".process-step");
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+setupHeroGlow();
+setupHeroCursorTour();
+setupLogsPreview();
+setupCodeLens();
+setupHorizontalScroll();
+setupCaseAnimations();
+setupScrollHighlights();

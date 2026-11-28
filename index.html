@@ -1,793 +1,1352 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
   <head>
-    <meta charset="UTF-8">
-    <meta name="author" content="Larissa Santos" />
-    <meta name="description" data-i18n="main-desc" content="" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#FFD392" />
-    <meta name="copyright" content="Larisn 2024" />
-    <meta name="keywords" content="sites, web, desenvolvimento, frontend, larisn, larissa santos, ui designer, ux designer, programadora, front-end, designer, ui, lari, freelancer, freela, website, portfólio" />
-    <meta http-equiv="content-language" content="pt-br" />
-    <meta name="copyright" data-i18n="main-title" content="" />
-    <meta http-equiv="content-language" content="pt-br" />
-    <meta property="og:image" content="https://github.com/larisn/portfolio/blob/main/assets/img/preview-pc.png" />
-    <meta property="og:title" data-i18n="main-title" content="" />
-    <meta property="og:description" data-i18n="main-title" content="" />
-    <meta property="og:image" content="https://github.com/larisn/portfolio/blob/main/assets/img/preview-pc.png" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-    <link rel="icon" href="assets/img/icon/brand-mobile.svg" />
-    <link rel="apple-touch-icon" href="assets/img/icon/brand-mobile.svg" />
-    <link rel="shortcut icon" href="assets/img/icon/favicon.svg" type="image/x-icon" />
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <title data-i18n="main-title"></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Larissa Santos · Product Designer</title>
+    <meta
+      name="description"
+      content="Portfólio de Larissa Santos, Product Designer com base técnica em desenvolvimento."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&family=Caveat:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
-
   <body>
-    <header>
-      <nav class="navbar">
-        <a href="#" rel="noopener">
-          <img class="brand" src="assets/img/icon/favicon.svg" alt="">
-        </a>
-
-        <div class="navbar-flex">
-          <ul class="links">
-            <li>
-              <a href="#s-skills" rel="noopener" data-section="navbar" data-i18n="services"></a>
-            </li>
-
-            <li>
-              <a href="#s-about" rel="noopener" data-section="navbar" data-i18n="about"></a>
-            </li>
-
-            <li>
-              <a href="#s-contact" rel="noopener" data-section="navbar" data-i18n="contact"></a>
-            </li>
-          </ul>
-
-          <div class="langs">
-            <button onclick="changeLanguage('pt')">
-              <img src="assets/img/icon/pt.svg" alt="">
-            </button>
-            
-            <button onclick="changeLanguage('en')">
-              <img src="assets/img/icon/en.svg" alt="">
-            </button>
-
-            <button onclick="changeLanguage('es')">
-              <img src="assets/img/icon/es.svg" alt="">
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <nav class="mobile-navbar">
-        <div class="container-brand">
-          <div id="nav-mobile">
-            <div></div>
-            <div></div>
-            <div></div>
-          </div>
-
-          <a href="#" rel="noopener">
-            <img class="brand" src="assets/img/icon/favicon.svg" alt="">
-          </a>
-        </div>
-
-        <div class="navbar-flex" id="nav-mobile-options">
-          <ul class="links">
-            <li>
-              <a href="#s-skills" rel="noopener" data-section="navbar" data-i18n="services"></a>
-            </li>
-            <li>
-              <a href="#s-about" rel="noopener" data-section="navbar" data-i18n="about"></a>
-            </li>
-            <li>
-              <a href="#s-contact" rel="noopener" data-section="navbar" data-i18n="contact"></a>
-            </li>
-          </ul>
-
-          <div class="langs">
-            <button onclick="changeLanguage('pt')">
-              <img src="assets/img/icon/pt.svg" alt="">
-            </button>
-            
-            <button onclick="changeLanguage('en')">
-              <img src="assets/img/icon/en.svg" alt="">
-            </button>
-
-            <button onclick="changeLanguage('es')">
-              <img src="assets/img/icon/es.svg" alt="">
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <button id="back-to-top">
-        <img src="assets/img/icon/arrow-up.svg" alt="">
-        <img src="assets/img/exclamation_circle_icon_160168.svg" alt="">
-      </button>
-    </header>
-
-    <main>
-      <section id="s-home">
-        <div class="container">
-          <div 
-            data-aos="fade-right"
-            data-aos-offset="100"
-            data-aos-delay="280"
-            data-aos-duration="1200"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
-            data-aos-once="false"
-          >
-            <div class="container-star">
-              <h1 id="title-home" data-section="home" data-i18n="title"></h1>
-              <img src="assets/img/icon/star.svg" alt="">
-            </div>
-
-            <p data-section="home" data-i18n="desc" id="typing-desc" class="typing"></p>
-
-            <div class="container-buttons">
-              <a href="#s-skills">
-                <button data-section="home" data-i18n="button-know-more">
-                  Conhecer mais!
-                </button>
-              </a>
-              
-              <a href="https://www.linkedin.com/in/larisn/" target="_blank">
-                <button>
-                  LinkedIn
-                </button>
-              </a>
+    <div class="logo-bar">
+      <svg
+        width="40"
+        height="40"
+        aria-label="Larissa Santos"
+        role="img"
+        viewBox="0 0 50 50"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect x="0.517578" y="0.728516" width="48.7886" height="48.3083" rx="17.9497" fill="#FFD392"></rect>
+        <rect x="0.511719" y="0.747437" width="48.7886" height="48.3083" rx="17.9497" fill="#FFD392"></rect>
+        <g clip-path="url(#logo-clip)">
+          <path
+            d="M24.3194 14.4324C24.2035 14.5056 24.0754 14.6093 24.0327 14.6642C23.99 14.7191 22.648 16.9883 21.0437 19.715C19.4393 22.4418 18.1095 24.6683 18.0912 24.6744C18.0668 24.6744 16.3405 23.6801 14.2482 22.4662C10.6979 20.4104 10.4173 20.264 10.1062 20.2396C9.73409 20.2091 9.46569 20.3311 9.28268 20.6117C9.06308 20.9473 9.09358 21.1303 9.72799 23.3202C10.0635 24.4731 10.3502 25.4247 10.3563 25.4308C10.3685 25.443 12.3144 26.5654 14.6752 27.9319C18.445 30.1096 18.9818 30.4024 19.0672 30.3292C20.5862 29.0238 24.0632 26.1018 24.2279 25.9859C24.5451 25.7785 24.9477 25.7785 25.2649 25.9859C25.4296 26.1018 28.9067 29.0238 30.4256 30.3292C30.511 30.4024 31.0478 30.1096 34.8177 27.9319C37.1784 26.5654 39.1243 25.443 39.1365 25.4308C39.1426 25.4247 39.4293 24.4731 39.7648 23.3202C40.3992 21.1303 40.4297 20.9473 40.2101 20.6117C40.0271 20.3311 39.7587 20.2091 39.3866 20.2396C39.0755 20.264 38.7949 20.4104 35.2447 22.4662C33.1523 23.6801 31.426 24.6744 31.4016 24.6744C31.3833 24.6683 30.0535 22.4418 28.4492 19.715C26.8448 16.9883 25.5028 14.7191 25.4601 14.6642C25.3259 14.4873 24.966 14.3043 24.7464 14.3043C24.6305 14.3043 24.4353 14.3653 24.3194 14.4324Z"
+            fill="#1B1F23"
+          ></path>
+          <path
+            d="M11.0815 27.9806C11.0815 28.1209 13.119 35.0445 13.1983 35.1848C13.2593 35.2824 13.3874 35.4227 13.4789 35.4959L13.6497 35.624H24.7457H35.8418L36.0126 35.4959C36.1041 35.4227 36.2322 35.2824 36.2932 35.1848C36.3847 35.0201 38.4344 28.0294 38.3917 27.9928C38.3856 27.9867 38.1049 28.1392 37.7694 28.3344C31.0837 32.208 30.7055 32.4215 30.4249 32.4215C30.2724 32.4154 30.0833 32.3849 30.0101 32.3422C29.9369 32.2995 28.7413 31.2991 27.3444 30.1156C25.9536 28.9383 24.7823 27.9684 24.7457 27.9684C24.7091 27.9684 23.5379 28.9383 22.1471 30.1156C20.7502 31.2991 19.5546 32.2995 19.4814 32.3422C19.2313 32.4825 18.8348 32.4337 18.4688 32.2324C18.0295 31.9823 11.539 28.2368 11.2828 28.0782C11.173 28.0111 11.0815 27.9684 11.0815 27.9806Z"
+            fill="#1B1F23"
+          ></path>
+        </g>
+        <defs>
+          <clipPath id="logo-clip">
+            <rect width="31.2325" height="31.2325" fill="white" transform="translate(9.12793 9.36328)"></rect>
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+    <header class="hero" id="home">
+      <div class="hero-layer hero-canvas" id="hero-canvas">
+        <div class="hero-inner">
+          <h1 class="hero-name">Larissa<br />Santos</h1>
+          <div class="hero-role">
+            <b>Product Designer</b>
+            <p>
+              Pesquisa com usuários, mapeamento de fluxos e desenho de soluções viáveis, com base técnica em
+              desenvolvimento.
+            </p>
+            <div class="hero-links">
+              <a class="pill-link" href="https://www.linkedin.com/in/larisn/">LinkedIn ↗</a
+              ><a class="pill-link" href="https://github.com/larisn">GitHub ↗</a>
             </div>
           </div>
-            
-          <img
-            class="crown"
-            src="assets/img/pattern1.svg"
-            alt=""
-            data-aos="zoom-in"
-            data-aos-offset="240"
-            data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
-            data-aos-once="false"
-          >
-        </div>
-      </section>
-
-      <section id="s-skills">
-        <div class="container">
-          <h1 data-section="skills" data-i18n="techs"></h1>
-
-          <div class="animation-skills">
-            <div class="container-animation-skills">
-              <div class="container-skills">
-                <div>
-                  <img src="assets/img/icon/html.svg" alt="">
-                  <p>HTML</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/css.svg" alt="">
-                  <p>CSS</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/js.svg" alt="">
-                  <p>JavaScript</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/ts.svg" alt="">
-                  <p>TypeScript</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/next.svg" alt="">
-                  <p>Next.js</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/react.svg" alt="">
-                  <p>React</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/sass.svg" alt="">
-                  <p>Sass</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/styled.svg" alt="">
-                  <p>styled components</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/tailwind.svg" alt="">
-                  <p>Tailwind</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/radix.svg" alt="">
-                  <p>Radix</p>
-                </div>
-              </div>
-
-              <div class="container-skills">
-                <div>
-                  <img src="assets/img/icon/html.svg" alt="">
-                  <p>HTML</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/css.svg" alt="">
-                  <p>CSS</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/js.svg" alt="">
-                  <p>JavaScript</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/ts.svg" alt="">
-                  <p>TypeScript</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/next.svg" alt="">
-                  <p>Next.js</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/react.svg" alt="">
-                  <p>React</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/sass.svg" alt="">
-                  <p>Sass</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/styled.svg" alt="">
-                  <p>styled components</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/tailwind.svg" alt="">
-                  <p>Tailwind</p>
-                </div>
-                <div>
-                  <img src="assets/img/icon/radix.svg" alt="">
-                  <p>Radix</p>
-                </div>
-              </div>
+          <div class="floating-card card-tags">Pesquisa · Fluxo · Protótipo</div>
+          <div class="floating-card card-synthesis">
+            <small>Síntese · 12 entrevistas</small
+            ><b style="font-weight: 500">3 dores recorrentes encontradas</b>
+            <div class="progress"><i></i></div>
+          </div>
+          <div class="floating-card card-comment">
+            <span class="avatar">LS</span>
+            <div style="flex: 1">
+              <div class="comment-header"><b style="font-weight: 500">Larissa</b><small>agora</small></div>
+              <p>Essa etapa pode virar uma só?</p>
             </div>
           </div>
-
-          <div class="container-card-skills">
-            <h2 data-section="skills" data-i18n="title"></h2>
-
-            <div class="content-card-skills">
-              <div 
-                class="card-skills" 
-                data-aos="fade-down"
-                data-aos-offset="300"
-                data-aos-delay="80"
-                data-aos-duration="1200"
-                data-aos-easing="ease-in-out"
-                data-aos-mirror="true"
-                data-aos-once="false"
-              >
-                <div>
-                  <img src="assets/img/icon/dev.svg" alt="">
-                  <a href="#s-contact">
-                    <img src="assets/img/icon/arrow-right.svg" alt="">
-                  </a>
-                </div>
-
-                <h3 data-section="skills" data-i18n="title-card1"></h3>
-
-                <p data-section="skills" data-i18n="p-card1"></p>
-
-                <div class="details">
-                  <span>SEO</span>
-                  <span>Landing page</span>
-                </div>
-
-                <span>HTML/CSS</span>
-              </div>
-
-              <div 
-                class="card-skills" 
-                data-aos="fade-up"
-                data-aos-offset="300"
-                data-aos-delay="80"
-                data-aos-duration="1200"
-                data-aos-easing="ease-in-out"
-                data-aos-mirror="true"
-                data-aos-once="false"
-              >
-                <div>
-                  <img src="assets/img/icon/design.svg" alt="">
-
-                  <a href="#s-contact">
-                    <img src="assets/img/icon/arrow-right.svg" alt="">
-                  </a>
-                </div>
-
-                <h3 data-section="skills" data-i18n="title-card2"></h3>
-
-                <p data-section="skills" data-i18n="p-card2"></p>
-
-                <div class="details">
-                  <span data-section="skills" data-i18n="details1-card2"></span>
-                  <span data-section="skills" data-i18n="details2-card2"></span>
-                </div>
-
-                <span data-section="skills" data-i18n="details3-card2"></span>
-              </div>
-
-              <div 
-                class="card-skills" 
-                data-aos="fade-down"
-                data-aos-offset="300"
-                data-aos-delay="80"
-                data-aos-duration="1200"
-                data-aos-easing="ease-in-out"
-                data-aos-mirror="true"
-                data-aos-once="false"
-              >
-                <div>
-                  <img src="assets/img/icon/grid.svg" alt="">
-
-                  <a href="#s-contact">
-                    <img src="assets/img/icon/arrow-right.svg" alt="">
-                  </a>
-                </div>
-
-                <h3 data-section="skills" data-i18n="title-card3"></h3>
-
-                <p data-section="skills" data-i18n="p-card3"></p>
-
-                <div class="details">
-                  <span data-section="skills" data-i18n="details1-card3"></span>
-                  <span data-section="skills" data-i18n="details2-card3"></span>
-                </div>
-
-                <span data-section="skills" data-i18n="details3-card3"></span>
-              </div>
+          <div class="frame card-frame">
+            <span class="frame-label">Onboarding / Etapa 2</span>
+            <div class="frame-body">
+              <i class="step-bar"><i></i><i></i><i class="is-empty"></i></i
+              ><i class="line-placeholder" style="width: 70%"></i
+              ><i class="line-placeholder" style="width: 45%"></i><i class="button-placeholder"></i>
+            </div>
+            <i class="handle handle-top-left"></i><i class="handle handle-top-right"></i
+            ><i class="handle handle-bottom-left"></i><i class="handle handle-bottom-right"></i
+            ><span class="frame-size">320 × 214</span>
+          </div>
+          <div class="floating-card card-toggle"><span class="toggle"></span>Pronto para desenvolvimento</div>
+          <div class="floating-card card-journey">
+            <small>Jornada do usuário</small>
+            <div class="journey">
+              <span>Descoberta</span><i></i><span class="is-current">Uso</span><i></i><span>Feedback</span>
             </div>
           </div>
-
-          <div class="container-projects">
-            <h2 data-section="skills" data-i18n="title-sec2"></h2>
-
-            <div class="content-projects">
-              <div>
-                <div 
-                  data-aos="fade-right"
-                  data-aos-offset="100"
-                  data-aos-delay="80"
-                  data-aos-duration="1200"
-                  data-aos-easing="ease-in-out"
-                  data-aos-mirror="true"
-                  data-aos-once="false"
-                >
-                  <a href="https://petpups.vercel.app/" target="_blank">
-                    <img src="assets/img/petpups.png" alt="">
-                  </a>
-    
-                  <div>
-                    <span data-section="skills" data-i18n="desc-proj1"></span>
-                    <h3>Pet Pup’s</h3>
-                  </div>
-                </div>
-    
-                <div 
-                  data-aos="fade-right"
-                  data-aos-offset="100"
-                  data-aos-delay="80"
-                  data-aos-duration="1200"
-                  data-aos-easing="ease-in-out"
-                  data-aos-mirror="true"
-                  data-aos-once="false"
-                >
-                  <a href="https://dental-health.vercel.app/" target="_blank">
-                    <img src="assets/img/dentalhealth.png" alt="">
-                  </a>
-                  
-                  <div>
-                    <span data-section="skills" data-i18n="desc-proj1"></span>
-                    <h3>Dental Health</h3>
-                  </div>
-                </div>
-              </div>
-  
-  
-              <div class="projects">
-                <div 
-                  data-aos="fade-left"
-                  data-aos-offset="100"
-                  data-aos-delay="80"
-                  data-aos-duration="1200"
-                  data-aos-easing="ease-in-out"
-                  data-aos-mirror="true"
-                  data-aos-once="false"
-                >
-                  <a href="https://fit-core.vercel.app/" target="_blank">
-                    <img src="assets/img/fitcore.png" alt="">
-                  </a>
-                  
-                  <div>
-                    <span data-section="skills" data-i18n="desc-proj1"></span>
-                    <h3>Fit Core</h3>
-                  </div>
-                </div>
-    
-                <div 
-                  data-aos="fade-left"
-                  data-aos-offset="100"
-                  data-aos-delay="80"
-                  data-aos-duration="1200"
-                  data-aos-easing="ease-in-out"
-                  data-aos-mirror="true"
-                  data-aos-once="false"
-                >
-                  <a href="https://wind-y.vercel.app/" target="_blank">
-                    <img src="assets/img/windy.png" alt="">
-                  </a>
-                  
-                  <div>
-                    <span data-section="skills" data-i18n="title-card1"></span>
-                    <h3>wind.y</h3>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <a href="https://github.com/larisn" target="_blank">
-              <button data-section="skills" data-i18n="btn-skills"></button>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="s-about">
-        <div 
-          class="container"  
-          data-aos="fade-right"
-          data-aos-offset="400"
-          data-aos-delay="80"
-          data-aos-duration="1200"
-          data-aos-easing="ease-in-out"
-          data-aos-mirror="true"
-          data-aos-once="false"
-        >
-          <div class="container-title">
-            <div>
-              <h1 data-section="navbar" data-i18n="about"></h1>
-              <h2 data-section="about" data-i18n="title"></h2>
-            </div>
-            
-            <a href="#s-contact">
-              <button data-section="about" data-i18n="button-contact"></button>
-            </a>
-          </div>
-
-          <div class="container-description">
-            <p data-section="about" data-i18n="desc"></p>
-          </div>
-
-          <div class="buttons-about">
-            <a href="https://www.instagram.com/larisn.code" target="_blank">
-              <div>
-                <img src="assets/img/icon/instagram.svg" alt="">
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/larisn/" target="_blank">
-              <div>
-                <img src="assets/img/icon/linkedin.svg" alt="">
-              </div>
-            </a>
-
-            <a href="https://github.com/larisn" target="_blank">
-              <div>
-                <img src="assets/img/icon/github.svg" alt="">
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="s-story">
-        <div class="container">
-          <div class="container-title-story">
-            <h1 data-section="story" data-i18n="title"></h1>
-
-            <img src="assets/img/pattern2.svg" alt="" data-aos="fade-left"
-            data-aos-offset="800"
-            data-aos-delay="200"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
-            data-aos-once="false">
-          </div>
-
-          <div class="content-card-story">
-            <div 
-              class="card-story" 
-              data-aos="fade-down"
-              data-aos-offset="200"
-              data-aos-delay="200"
-              data-aos-duration="1200"
-              data-aos-easing="ease-in-out"
-              data-aos-mirror="true"
-              data-aos-once="false"
-            >
-              <h2 data-section="story" data-i18n="title-card1"></h2>
-
-              <div>
-                <img src="assets/img/icon/sound.svg" alt="">
-              </div>
-
-              <p data-section="story" data-i18n="p-card1"></p>
-            </div>
-
-            <div 
-              class="card-story" 
-              data-aos="fade-down"
-              data-aos-offset="200"
-              data-aos-delay="200"
-              data-aos-duration="1200"
-              data-aos-easing="ease-in-out"
-              data-aos-mirror="true"
-              data-aos-once="false"
-            >
-              <h2 data-section="story" data-i18n="title-card2"></h2>
-
-              <div>
-                <img src="assets/img/icon/light.svg" alt="">
-              </div>
-
-              <p data-section="story" data-i18n="p-card2"></p>
-            </div>
-
-            <div 
-              class="card-story" 
-              data-aos="fade-down"
-              data-aos-offset="200"
-              data-aos-delay="200"
-              data-aos-duration="1200"
-              data-aos-easing="ease-in-out"
-              data-aos-mirror="true"
-              data-aos-once="false"
-            >
-              <h2 data-section="story" data-i18n="title-card3"></h2>
-
-              <div>
-                <img src="assets/img/icon/story.svg" alt="">
-              </div>
-
-              <p data-section="story" data-i18n="p-card3"></p>
-            </div>
-
-            <div 
-              class="card-story" 
-              data-aos="fade-up"
-              data-aos-offset="200"
-              data-aos-delay="200"
-              data-aos-duration="1200"
-              data-aos-easing="ease-in-out"
-              data-aos-mirror="true"
-              data-aos-once="false"
-              id="story4"
-            >
-              <h2 data-section="story" data-i18n="title-card4"></h2>
-
-              <div>
-                <img src="assets/img/icon/handshake.svg" alt="">
-              </div>
-
-              <p data-section="story" data-i18n="p-card4"></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="s-contact">
-        <div class="container">
-          <div class="flex-form">
-            <div 
-              class="container-title title-contact" 
-              data-aos="fade-right"
-              data-aos-offset="200"
-              data-aos-delay="200"
-              data-aos-duration="1200"
-              data-aos-easing="ease-in-out"
-              data-aos-mirror="true"
-              data-aos-once="false"
-            >
-              <h1 data-section="contact" data-i18n="title" id="title-contact"></h1>
-              <img src="assets/img/pattern-contact.svg" alt="">
-            </div>
-  
-            <div>
-              <h2 data-section="contact" data-i18n="desc"></h2>
-  
-              <form action="https://formsubmit.co/larisn@outlook.com.br" method="POST" id="contact" autocomplete="off">
-                <ul>
-                  <li>
-                    <input class="input-name" type="text" name="name" data-placeholder="Seu nome" required>
-                  </li>
-              
-                  <li>
-                    <input class="input-email" type="email" name="email" data-placeholder="Seu e-mail" required>
-                  </li>
-              
-                  <li>
-                    <input class="input-message" type="text" name="message" data-placeholder="Digite sua mensagem" required>
-                  </li>
-              
-                  <li>
-                    <input class="button-submit" name="submit" type="submit" value="Enviar mensagem">
-                  </li>
-              
-                  <li>
-                    <input type="hidden" name="_next" value="https://larisn.vercel.app/contactSubmit.html">
-                    <input type="hidden" name="_captcha" value="false">
-                  </li>
-                </ul>
-              </form>
-            </div>
-          </div>
-
-          <div class="container-animation-skills">
-            <div class="container-skills white-skills">
-              <div>
-                <img src="assets/img/icon/html-white.svg" alt="">
-                <p>HTML</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/css-white.svg" alt="">
-                <p>CSS</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/js-white.svg" alt="">
-                <p>JavaScript</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/ts-white.svg" alt="">
-                <p>TypeScript</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/next-white.svg" alt="">
-                <p>Next.js</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/react-white.svg" alt="">
-                <p>React</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/sass-white.svg" alt="">
-                <p>Sass</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/styled-white.svg" alt="">
-                <p>styled components</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/tailwind-white.svg" alt="">
-                <p>Tailwind</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/radix-white.svg" alt="">
-                <p>Radix</p>
-              </div>
-            </div>
-
-            <div class="container-skills white-skills">
-              <div>
-                <img src="assets/img/icon/html-white.svg" alt="">
-                <p>HTML</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/css-white.svg" alt="">
-                <p>CSS</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/js-white.svg" alt="">
-                <p>JavaScript</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/ts-white.svg" alt="">
-                <p>TypeScript</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/next-white.svg" alt="">
-                <p>Next.js</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/react-white.svg" alt="">
-                <p>React</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/sass-white.svg" alt="">
-                <p>Sass</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/styled-white.svg" alt="">
-                <p>styled components</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/tailwind-white.svg" alt="">
-                <p>Tailwind</p>
-              </div>
-
-              <div>
-                <img src="assets/img/icon/radix-white.svg" alt="">
-                <p>Radix</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <div class="container-brand">
-          <img src="assets/img/icon/brand-footer.svg" alt="">
-          <p data-section="footer" data-i18n="title"></p>
-          <div class="flex-socials">
-            <a href="https://www.instagram.com/larisn.code" target="_blank">
-              <img src="assets/img/icon/instagram-white.svg" alt="">
-            </a>
-
-            <a href="https://www.linkedin.com/in/larisn/" target="_blank">
-              <img src="assets/img/icon/linkedin-white.svg" alt="">
-            </a>
-
-            <a href="https://github.com/larisn" target="_blank">
-              <img src="assets/img/icon/github-white.svg" alt="">
-            </a>
-          </div>
-        </div>
-
-        <div class="container-mail">
-          <p data-section="footer" data-i18n="desc-mail"></p>
-
-          <a href="https://www.instagram.com/larisn.code" target="_blank">
-            <div>
-              <img src="assets/img/icon/send.svg" alt="">
-              <span>
-                @larisn.code
-              </span>
-            </div>
-          </a>
-
-          <a href="mailto:larisn@outlook.com.br" target="_blank">
-            <div>
-              <img src="assets/img/icon/mail.svg" alt="">
-              <span>larisn@outlook.com.br</span>
-            </div>
-          </a>
         </div>
       </div>
-    </footer>
-  </body> 
+      <div class="grid-glow" id="grid-glow"></div>
+      <div class="hero-cursor" aria-hidden="true">
+        <svg width="20" height="22" viewBox="0 0 18 20">
+          <path
+            d="M1 1l15 7-6.5 2L7 18z"
+            fill="#FFD392"
+            stroke="#141418"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          ></path></svg
+        ><span>Larissa</span>
+      </div>
+    </header>
 
-  <script src="assets/js/menu.js"></script>
-  <script src="assets/js/typing.js"></script>
-  <script src="assets/js/lang.js"></script>
-  <script src="assets/js/back-to-top.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>AOS.init();</script>
+    <section id="practice">
+      <div class="pin-wrapper">
+        <div class="section-header container-padded" style="max-width: none; margin: 0">
+          <div>
+            <h2>Na prática</h2>
+            <p>
+              Situações reais da rotina como Product Designer: problemas identificados, fluxos mapeados e
+              soluções propostas.
+            </p>
+          </div>
+        </div>
+        <div class="track-viewport">
+          <div class="track" id="track">
+            <div id="cases" style="display: contents">
+              <article class="case">
+                <div class="case-cover is-yellow" data-case="onboarding">
+                  <div class="cover-layer">
+                    <div class="cover cover-onboarding">
+                      <div class="panel wizard">
+                        <div class="wizard-progress">
+                          <div class="progress-meta"><span>Etapa 1 de 3</span><span>34% concluído</span></div>
+                          <div class="progress-track"><i></i></div>
+                          <div class="wizard-steps">
+                            <span class="is-done">Dados da empresa</span>/<span>Responsáveis</span>/<span
+                              >Operação</span
+                            >
+                          </div>
+                        </div>
+                        <b class="question">Qual é o modelo de operação de vocês?</b>
+                        <div class="option">
+                          <span class="radio"></span>
+                          <div>
+                            <b>Um único ponto</b><small>Uma unidade, é só informar um endereço.</small>
+                          </div>
+                        </div>
+                        <div class="option is-active">
+                          <span class="radio"></span>
+                          <div>
+                            <b>Rede de unidades</b><small>Várias filiais, cada uma com seu CNPJ.</small>
+                          </div>
+                        </div>
+                        <div class="option">
+                          <span class="radio"></span>
+                          <div>
+                            <b>Marketplace</b><small>Os pedidos saem dos endereços dos sellers.</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="case-info">
+                  <small>Onboarding</small>
+                  <h3>Onboarding guiado para novos clientes</h3>
+                  <dl class="case-details">
+                    <dt>Desafio</dt>
+                    <dd>Informações chegavam fragmentadas e atrasavam o início dos projetos.</dd>
+                    <dt>Resultado</dt>
+                    <dd>
+                      Fluxo guiado e protótipo funcional apresentados ao time, para já ter em mãos as
+                      informações necessárias do cliente.
+                    </dd>
+                  </dl>
+                  <ul class="case-tags">
+                    <li>Discovery</li>
+                    <li>Mapeamento de fluxo</li>
+                    <li>Prototipação</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="case">
+                <div class="case-cover" data-case="webhooks">
+                  <div class="cover-layer">
+                    <div class="cover cover-webhook">
+                      <div class="panel panel-card">
+                        <div class="panel-head">
+                          <b>Visão geral</b>
+                          <div class="actions">
+                            <span class="button-secondary">Copiar log</span
+                            ><span class="button-primary">Reenviar webhook</span>
+                          </div>
+                        </div>
+                        <div class="fields">
+                          <div>
+                            <small>ID do log</small
+                            ><span class="mono">9f41c2a7-1e0b-4d6a-b3c8-52e7a0d91f3c</span>
+                          </div>
+                          <div>
+                            <small>Tipo de execução</small><span class="badge automatic">Automático</span>
+                          </div>
+                          <div><small>Número do pedido</small><span class="mono">7841205563-01</span></div>
+                          <div>
+                            <small>Status HTTP</small><span class="badge success">Sucesso · 200</span>
+                          </div>
+                          <div><small>Evento</small><span class="badge event">pedido.atualizado</span></div>
+                          <div><small>Duração</small><span>343 ms</span></div>
+                          <div class="full-width">
+                            <small>URL do endpoint</small
+                            ><span class="mono">https://api.minhaloja.com.br/webhooks/pedidos</span>
+                          </div>
+                        </div>
+                        <div class="headers">{ "content-type": "application/json", "accept": "*/*" }</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="case-info">
+                  <small>Independência</small>
+                  <h3>Logs de webhook para o próprio cliente</h3>
+                  <dl class="case-details">
+                    <dt>Desafio</dt>
+                    <dd>
+                      Para entender o que aconteceu com um pedido, o cliente precisava pedir o log ao time e
+                      esperar.
+                    </dd>
+                    <dt>Resultado</dt>
+                    <dd>
+                      Produto de consulta de status, visualização do log, tipo de execução e reenvio do
+                      webhook, levado para produção.
+                    </dd>
+                  </dl>
+                  <ul class="case-tags">
+                    <li>Autonomia do cliente</li>
+                    <li>Prototipação</li>
+                    <li>Interface</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="case">
+                <div class="case-cover is-yellow" data-case="research">
+                  <div class="cover-layer">
+                    <div class="cover cover-research">
+                      <div class="board">
+                        <div class="note-cluster"><span>Conferência manual</span></div>
+                        <div
+                          class="sticky-note"
+                          style="left: 4%; top: 10%; background: #fff; transform: rotate(-4deg)"
+                        >
+                          "Exporto tudo pra planilha pra conferir"
+                        </div>
+                        <div
+                          class="sticky-note"
+                          style="left: 30%; top: 8%; background: #ffdfe6; transform: rotate(3deg)"
+                        >
+                          "Toda segunda faço isso na mão"
+                        </div>
+                        <div
+                          class="sticky-note"
+                          style="left: 6%; top: 52%; background: #d9f2e4; transform: rotate(2deg)"
+                        >
+                          "Não confio no número da tela"
+                        </div>
+                        <div
+                          class="sticky-note"
+                          style="left: 31%; top: 50%; background: #e5e0ff; transform: rotate(-3deg)"
+                        >
+                          "Perco uma manhã só nisso"
+                        </div>
+                        <i class="connector"></i>
+                        <div class="panel insight">
+                          <b>Padrão encontrado</b
+                          ><small>3 de 4 clientes conferem os dados fora do produto</small>
+                          <div class="match-bar"><i></i></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="case-info">
+                  <small>UX Research</small>
+                  <h3>Pesquisa contínua com clientes B2B</h3>
+                  <dl class="case-details">
+                    <dt>Desafio</dt>
+                    <dd>Feedbacks de 18 clientes dispersos entre pesquisas, apresentações e treinamentos.</dd>
+                    <dt>Resultado</dt>
+                    <dd>
+                      Cada dor avaliada para definir o melhor caminho: automatizar, virar produto ou corrigir
+                      como problema de usabilidade.
+                    </dd>
+                  </dl>
+                  <ul class="case-tags">
+                    <li>Entrevistas</li>
+                    <li>Síntese</li>
+                    <li>Priorização</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="case">
+                <div class="case-cover" data-case="workflow">
+                  <div class="cover-layer">
+                    <div class="cover cover-workflow">
+                      <div class="dot-canvas"></div>
+                      <div class="progress-chip">
+                        <span class="status-dot"></span>Etapas concluídas<em>4/4</em>
+                      </div>
+                      <svg
+                        class="connections"
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                        fill="none"
+                        stroke="#b9b5ac"
+                        stroke-width="1.8"
+                        vector-effect="non-scaling-stroke"
+                      >
+                        <path d="M14 46 L32 46" vector-effect="non-scaling-stroke"></path>
+                        <path d="M32 46 C44 46,42 24,55 24" vector-effect="non-scaling-stroke"></path>
+                        <path d="M32 46 C44 46,42 68,55 68" vector-effect="non-scaling-stroke"></path>
+                        <path d="M55 24 C68 24,66 46,80 46" vector-effect="non-scaling-stroke"></path>
+                        <path d="M55 68 C68 68,66 46,80 46" vector-effect="non-scaling-stroke"></path></svg
+                      ><span class="branch-label" style="left: 43%; top: 29%">sim</span
+                      ><span class="branch-label" style="left: 43%; top: 63%">não</span>
+                      <div class="flow-node" style="left: 14%; top: 46%">
+                        <div class="node-box is-trigger is-active" style="--icon-color: #e8890c">
+                          <svg viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6z"></path></svg
+                          ><span class="check">✓</span>
+                        </div>
+                        <div class="node-label">Gatilho<small>novo pedido</small></div>
+                      </div>
+                      <div class="flow-node" style="left: 32%; top: 46%">
+                        <div class="node-box is-active" style="--icon-color: #7c6cf0">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M5 12h5M10 12c4 0 4-6 9-6M10 12c4 0 4 6 9 6"></path>
+                            <circle cx="5" cy="12" r="1.5"></circle></svg
+                          ><span class="check">✓</span>
+                        </div>
+                        <div class="node-label">Condição<small>regra do cliente</small></div>
+                      </div>
+                      <div class="flow-node" style="left: 55%; top: 24%">
+                        <div class="node-box" style="--icon-color: #2f7cf6">
+                          <svg viewBox="0 0 24 24">
+                            <rect x="3.5" y="6" width="17" height="12" rx="2"></rect>
+                            <path d="m4 7 8 6 8-6"></path></svg
+                          ><span class="check">✓</span>
+                        </div>
+                        <div class="node-label">Notificar<small>e-mail ao time</small></div>
+                      </div>
+                      <div class="flow-node" style="left: 55%; top: 68%">
+                        <div class="node-box" style="--icon-color: #1f9d63">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M19 9a7 7 0 0 0-12-2.5L5 8M5 15a7 7 0 0 0 12 2.5l2-1.5"></path>
+                            <path d="M5 4v4h4M19 20v-4h-4"></path></svg
+                          ><span class="check">✓</span>
+                        </div>
+                        <div class="node-label">Atualizar<small>status no sistema</small></div>
+                      </div>
+                      <div class="flow-node" style="left: 80%; top: 46%">
+                        <div class="node-box" style="--icon-color: var(--text)">
+                          <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <path d="m8.5 12 2.5 2.5 4.5-5"></path></svg
+                          ><span class="check">✓</span>
+                        </div>
+                        <div class="node-label">Concluir<small>fim do fluxo</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="case-info">
+                  <small>Adoção de produto</small>
+                  <h3>Adoção do uso de workflows</h3>
+                  <dl class="case-details">
+                    <dt>Desafio</dt>
+                    <dd>
+                      Automações configuradas loja por loja viraram um único workflow visual, aplicado a
+                      várias lojas de uma vez, e os clientes precisavam se adaptar.
+                    </dd>
+                    <dt>Resultado</dt>
+                    <dd>
+                      Treinamentos e apresentações conduzidos, com o feedback dos clientes levado ao time de
+                      Produto.
+                    </dd>
+                  </dl>
+                  <ul class="case-tags">
+                    <li>Treinamentos</li>
+                    <li>Feedback</li>
+                    <li>Adoção</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="case">
+                <div class="case-cover is-yellow" data-case="integration">
+                  <div class="cover-layer">
+                    <div class="cover cover-integration">
+                      <div class="panel panel-card">
+                        <div class="panel-header">
+                          <b>Teste de integração</b
+                          ><span class="test-status" style="background: #e8f6ee; color: #1d6b43"
+                            >aprovado</span
+                          >
+                        </div>
+                        <div class="system-flow">
+                          <span>Origem</span><i></i><span>API</span><i></i><span>Destino</span>
+                        </div>
+                        <div class="test-step">
+                          <span class="step-icon is-ok">✓</span>Requisição enviada<em>0,4 s</em>
+                        </div>
+                        <div class="test-step">
+                          <span class="step-icon is-ok">✓</span>Dados recebidos e validados<em>0,6 s</em>
+                        </div>
+                        <div class="test-step">
+                          <span class="step-icon is-ok">✓</span>Evento processado no destino<em>1,8 s</em>
+                        </div>
+                        <div class="test-step">
+                          <span class="step-icon is-ok">✓</span>Retorno de status · corrigido e retestado<em
+                            >2,1 s</em
+                          >
+                        </div>
+                        <div class="test-step">
+                          <span class="step-icon is-ok">✓</span>Integração liberada para uso<em></em>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="case-info">
+                  <small>Integrações</small>
+                  <h3>Testes de integração ponta a ponta</h3>
+                  <dl class="case-details">
+                    <dt>Desafio</dt>
+                    <dd>
+                      Assegurar que toda nova integração estivesse validada antes de ser liberada para o
+                      cliente.
+                    </dd>
+                    <dt>Resultado</dt>
+                    <dd>
+                      Integrações validadas ponta a ponta antes do go-live, garantindo um início de operação
+                      confiável.
+                    </dd>
+                  </dl>
+                  <ul class="case-tags">
+                    <li>Testes</li>
+                    <li>Validação</li>
+                    <li>Homologação</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div class="track-end" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="section-title process-title">
+        <h2>Do problema <span class="underline">à solução</span></h2>
+        <p>Um processo que se adapta a qualquer produto e a qualquer segmento.</p>
+      </div>
+      <div class="process" id="process">
+        <div class="process-step">
+          <b>Pesquisa com usuários</b>
+          <p>Entrevistas e observação para compreender o problema real.</p>
+        </div>
+        <div class="process-step">
+          <b>Mapeamento de fluxos</b>
+          <p>Jornadas que evidenciam pontos de atrito na experiência.</p>
+        </div>
+        <div class="process-step">
+          <b>Mapeamento de soluções</b>
+          <p>Avaliação de hipóteses por impacto e viabilidade.</p>
+        </div>
+        <div class="process-step">
+          <b>Desenho de solução</b>
+          <p>Do wireframe ao protótipo de alta fidelidade.</p>
+        </div>
+        <div class="process-step">
+          <b>Testes e validação</b>
+          <p>Testes de usabilidade e de integração antes do lançamento.</p>
+        </div>
+        <div class="process-step">
+          <b>Evolução contínua</b>
+          <p>Coleta de feedback e identificação de fricções para evoluir o produto.</p>
+        </div>
+      </div>
+
+      <div class="prototype">
+        <div>
+          <h2>Validar antes de construir</h2>
+          <p>
+            A experiência em desenvolvimento me permite avaliar a viabilidade técnica das soluções desde as
+            primeiras etapas do design. Isso reduz retrabalho, torna a colaboração com engenharia mais
+            eficiente e contribui para decisões mais consistentes ao longo de todo o ciclo do produto.
+          </p>
+          <p style="margin-top: 14px">
+            Com protótipos funcionais, valido a solução com o cliente antes do desenvolvimento final. Entendo
+            se ela atende à dor dele e o que precisa mudar, e a engenharia já recebe a solução validada com o
+            cliente, sem perder tempo refazendo algo que foi projetado sem o feedback dele.
+          </p>
+        </div>
+        <div class="case-cover prototype-card" id="prototype">
+          <div class="cover-layer logs-preview">
+            <div class="logs-screen">
+              <div class="logs-frame">
+                <div class="logs-alert">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 8v4M12 16h.01"></path></svg
+                  ><span
+                    ><b>Importante:</b> Os logs são armazenados por 30 dias. Após esse período, eles serão
+                    automaticamente removidos.</span
+                  >
+                </div>
+                <div class="logs-stats">
+                  <div><small>TOTAL DE REQUISIÇÕES</small><b>10</b></div>
+                  <div><small>TAXA DE SUCESSO</small><b>80.0%</b></div>
+                  <div>
+                    <small>SUCESSOS</small><b><i class="dot is-ok"></i>8</b>
+                  </div>
+                  <div>
+                    <small>FALHAS</small><b><i class="dot is-error"></i>2</b>
+                  </div>
+                </div>
+                <div class="logs-toolbar">
+                  <span class="logs-search"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <path d="m20 20-3.5-3.5"></path></svg
+                    >Pesquisar...</span
+                  ><span class="logs-button"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                      <path d="M21 3v5h-5"></path></svg
+                    >Atualizar</span
+                  ><span class="logs-button"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg
+                    >Filtros
+                    <svg
+                      class="chevron"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6"></path></svg></span
+                  ><span class="logs-button push-right"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <path d="M9 4v16M15 4v16"></path></svg
+                    >Colunas
+                    <svg
+                      class="chevron"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6"></path></svg
+                  ></span>
+                </div>
+                <table class="logs-table">
+                  <thead>
+                    <tr>
+                      <th><span class="check"></span></th>
+                      <th>STATUS HTTP <i class="sort-icon">⇅</i></th>
+                      <th>DATA <i class="sort-icon">⇅</i></th>
+                      <th>PEDIDO <i class="sort-icon">⇅</i></th>
+                      <th>STATUS <i class="sort-icon">⇅</i></th>
+                      <th>SUB-STATUS <i class="sort-icon">⇅</i></th>
+                      <th>DURAÇÃO <i class="sort-icon">⇅</i></th>
+                      <th>TIPO DE EXECUÇÃO <i class="sort-icon">⇅</i></th>
+                      <th>AÇÕES</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-ok"><i></i>Sucesso</span>
+                      </td>
+                      <td>05/03/26 13:11:18</td>
+                      <td>7841205563-01</td>
+                      <td class="mono">APPROVED</td>
+                      <td class="mono muted">PAYMENT_CONFIRMED</td>
+                      <td>343 ms</td>
+                      <td>
+                        <span class="execution automatic"><i></i>Automática</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-error"><i></i>Falha</span>
+                      </td>
+                      <td>05/03/26 13:05:18</td>
+                      <td>7841205564-01</td>
+                      <td class="mono">REJECTED</td>
+                      <td class="mono muted">CARD_DECLINED</td>
+                      <td>1.52 s</td>
+                      <td>
+                        <span class="execution manual"><i></i>Manual</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-error"><i></i>Falha</span>
+                      </td>
+                      <td>05/03/26 12:53:45</td>
+                      <td>7841205565-01</td>
+                      <td class="mono">PENDING</td>
+                      <td class="mono muted">AWAITING_REVIEW</td>
+                      <td>30 s</td>
+                      <td>
+                        <span class="execution manual"><i></i>Manual</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-ok"><i></i>Sucesso</span>
+                      </td>
+                      <td>05/03/26 12:52:30</td>
+                      <td>7841205566-01</td>
+                      <td class="mono">CREATED</td>
+                      <td class="mono muted">-</td>
+                      <td>198 ms</td>
+                      <td>
+                        <span class="execution automatic"><i></i>Automática</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-ok"><i></i>Sucesso</span>
+                      </td>
+                      <td>05/03/26 12:51:15</td>
+                      <td>7841205567-01</td>
+                      <td class="mono">INVOICED</td>
+                      <td class="mono muted">-</td>
+                      <td>523 ms</td>
+                      <td>
+                        <span class="execution automatic"><i></i>Automática</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-ok"><i></i>Sucesso</span>
+                      </td>
+                      <td>05/03/26 12:48:22</td>
+                      <td>7841205568-01</td>
+                      <td class="mono">UPDATED</td>
+                      <td class="mono muted">-</td>
+                      <td>412 ms</td>
+                      <td>
+                        <span class="execution automatic"><i></i>Automática</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-ok"><i></i>Sucesso</span>
+                      </td>
+                      <td>05/03/26 12:45:10</td>
+                      <td>7841205569-01</td>
+                      <td class="mono">COMPLETED</td>
+                      <td class="mono muted">-</td>
+                      <td>289 ms</td>
+                      <td>
+                        <span class="execution automatic"><i></i>Automática</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="check"></span></td>
+                      <td>
+                        <span class="http-status is-ok"><i></i>Sucesso</span>
+                      </td>
+                      <td>05/03/26 12:42:33</td>
+                      <td>7841205570-01</td>
+                      <td class="mono">CANCELED</td>
+                      <td class="mono muted">CUSTOMER_REQUEST</td>
+                      <td>356 ms</td>
+                      <td>
+                        <span class="execution automatic"><i></i>Automática</span>
+                      </td>
+                      <td>
+                        <span class="row-actions"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                            <path d="M21 3v5h-5"></path></svg
+                          ><svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg
+                        ></span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="cover-layer reveal-layer code-layer">
+            <div class="editor-tabs">
+              <span class="is-active">WebhookLogs.jsx</span><span>LogsTable.jsx</span>
+            </div>
+            <pre
+              id="prototype-code"
+            ><span class="code-line"><span class="token-keyword">export function</span> <span class="token-function">WebhookLogs</span>({ logs, onResend }) {</span><span class="code-line">  <span class="token-keyword">const</span> [search, setSearch] = <span class="token-function">useState</span>(<span class="token-string">''</span>);</span><span class="code-line"> </span><span class="code-line is-highlighted">  <span class="token-keyword">const</span> successCount = logs.<span class="token-function">filter</span>((log) =&gt; log.httpStatus &lt; <span class="token-number">400</span>).length;</span><span class="code-line is-highlighted">  <span class="token-keyword">const</span> successRate = ((successCount / logs.length) * <span class="token-number">100</span>).<span class="token-function">toFixed</span>(<span class="token-number">1</span>);</span><span class="code-line"> </span><span class="code-line is-highlighted">  <span class="token-keyword">const</span> visibleLogs = logs.<span class="token-function">filter</span>((log) =&gt;</span><span class="code-line is-highlighted">    log.orderNumber.<span class="token-function">includes</span>(search.<span class="token-function">trim</span>())</span><span class="code-line is-highlighted">  );</span><span class="code-line"> </span><span class="code-line">  <span class="token-keyword">return</span> (</span><span class="code-line">    &lt;&gt;</span><span class="code-line">      &lt;<span class="token-type">RetentionNotice</span> days={<span class="token-number">30</span>} /&gt;</span><span class="code-line">      &lt;<span class="token-type">SummaryCards</span></span><span class="code-line">        total={logs.length}</span><span class="code-line">        successRate={successRate}</span><span class="code-line">        failures={logs.length - successCount}</span><span class="code-line">      /&gt;</span><span class="code-line">      &lt;<span class="token-type">Toolbar</span> search={search} onSearch={setSearch} /&gt;</span><span class="code-line">      &lt;<span class="token-type">LogsTable</span> logs={visibleLogs} onResend={onResend} /&gt;</span><span class="code-line">    &lt;/&gt;</span><span class="code-line">  );</span><span class="code-line">}</span></pre>
+          </div>
+          <div class="lens-ring"><span>código</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-row" id="tech-marquee">
+        <span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #f24e1e">
+            <path
+              d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"
+            ></path></svg
+          >Figma</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #5e6ad2">
+            <path
+              d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"
+            ></path></svg
+          >Linear</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #181717">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+            ></path></svg
+          >GitHub</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #000000">
+            <path d="m12 1.608 12 20.784H0Z"></path></svg
+          >Vercel</span
+        ><span class="separator" aria-hidden="true"></span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #3178c6">
+            <path
+              d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"
+            ></path></svg
+          >TypeScript</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #f7df1e">
+            <path
+              d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"
+            ></path></svg
+          >JavaScript</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #61dafb">
+            <path
+              d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
+            ></path></svg
+          >React</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #000000">
+            <path
+              d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"
+            ></path></svg
+          >Next.js</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #5fa04e">
+            <path
+              d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"
+            ></path></svg
+          >Node.js</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #00add8">
+            <path
+              d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"
+            ></path></svg
+          >Go</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #47a248">
+            <path
+              d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"
+            ></path></svg
+          >MongoDB</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #06b6d4">
+            <path
+              d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"
+            ></path></svg
+          >Tailwind</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #cc6699">
+            <path
+              d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zM9.615 15.998c.175.645.156 1.248-.024 1.792l-.065.18c-.024.061-.052.12-.078.176-.14.29-.326.56-.555.81-.698.759-1.672 1.047-2.09.805-.45-.262-.226-1.335.584-2.19.871-.918 2.12-1.509 2.12-1.509v-.003l.108-.061zm9.911-10.861c-.542-2.133-4.077-2.834-7.422-1.645-1.989.707-4.144 1.818-5.693 3.267C4.568 8.48 4.275 9.98 4.396 10.607c.427 2.211 3.457 3.657 4.703 4.73v.006c-.367.18-3.056 1.529-3.686 2.925-.675 1.47.105 2.521.615 2.655 1.575.436 3.195-.36 4.065-1.649.84-1.261.766-2.881.404-3.676.496-.135 1.08-.195 1.83-.104 2.101.24 2.521 1.56 2.43 2.1-.09.539-.523.854-.674.944-.15.091-.195.12-.181.181.015.09.091.09.21.075.165-.03 1.096-.45 1.141-1.471.045-1.29-1.186-2.729-3.375-2.7-.9.016-1.471.091-1.875.256-.03-.045-.061-.075-.105-.105-1.35-1.455-3.855-2.475-3.75-4.41.03-.705.285-2.564 4.8-4.814 3.705-1.846 6.661-1.335 7.171-.21.733 1.604-1.576 4.59-5.431 5.024-1.47.165-2.235-.404-2.431-.615-.209-.225-.239-.24-.314-.194-.12.06-.045.255 0 .375.12.3.585.825 1.396 1.095.704.225 2.43.359 4.5-.45 2.324-.899 4.139-3.405 3.614-5.505l.073.067z"
+            ></path></svg
+          >Sass</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #db7093">
+            <path
+              d="M16.214 6.762l-.075.391c-.116.741-.074.953.244 1.228l.307.254-.318 1.418c-.19.846-.423 1.555-.571 1.788-.127.201-.275.497-.307.656-.053.19-.233.381-.508.55-.243.138-.72.508-1.058.805-.27.243-.456.392-.557.456l-.33.261c-.106.17-.166.307-.189.411-.023.107-.01.178.024.23.033.05.09.085.168.107a.954.954 0 00.282.023 3 3 0 00.632-.112c.07-.019.125-.037.173-.053.074-.091.245-.263.548-.562.804-.793 1.111-1.227.794-1.11-.117.042-.064-.064.137-.276.424-.413.667-1.037 1.175-2.994.402-1.545.402-1.567.698-1.567.139 0 .532.024.532.024V6.762h-.902zm3.839 3.165c-.064 0-.17.096-.233.202-.116.19.021.306 1.767 1.396 1.037.657 1.873 1.217 1.852 1.26-.021.031-.868.582-1.883 1.217-1.842 1.142-1.852 1.153-1.683 1.386.212.275 0 .37 2.391-1.122L24 13.155v-.836l-1.937-1.196c-1.047-.656-1.957-1.185-2.01-1.196zm-16.085.117c-.053 0-.963.54-2.01 1.185L0 12.425v.836l1.947 1.217c1.08.666 1.99 1.217 2.032 1.217.042 0 .127-.096.212-.212.127-.201.02-.286-1.768-1.418C.72 12.996.54 12.848.71 12.732c.106-.074.91-.572 1.778-1.111 1.979-1.217 1.873-1.133 1.714-1.387-.063-.105-.17-.2-.233-.19zm8.684.023c-.292-.002-.92.443-2.8 1.978-.081.193-.088.326-.051.412.024.059.068.1.129.13.06.03.138.048.224.055.171.015.373-.012.536-.044l.11-.025a.386.386 0 01.144-.118c.116-.064.603-.508 1.09-.984.857-.868 1.058-1.26.709-1.387a.24.24 0 00-.09-.017zm2.196.603c-.257.007-.72.305-1.513.938-.398.323-.65.497-.785.533l-.524.414c-.197.36-.226.583-.174.706a.25.25 0 00.138.134.644.644 0 00.24.045 2.18 2.18 0 00.58-.085 3.466 3.466 0 00.291-.092l.029-.012.053-.028c.1-.129.33-.372.618-.652.91-.878 1.375-1.502 1.28-1.735-.043-.113-.117-.17-.233-.166zm-2.424 1.08c-.074.008-.24.136-.539.398-.432.382-.903.602-1.066.504a3.97 3.97 0 01-.114.024c-.166.033-.373.06-.558.045a.708.708 0 01-.252-.063.337.337 0 01-.168-.17c-.037-.09-.037-.202.005-.345l-.65.534-1.471 1.217V15.867l4.82-3.797a.41.41 0 01.016-.123c.037-.134.035-.202-.023-.196zm2.074.639c-.073 0-.195.103-.39.31-.265.283-.682.557-.903.613l-.034.018a2.191 2.191 0 01-.11.042c-.06.02-.138.044-.228.068-.18.049-.404.094-.604.089a.732.732 0 01-.275-.054.344.344 0 01-.184-.18c-.058-.139-.035-.334.092-.611L7.61 16.033v1.205h1.868l3.962-3.112c.103-.114.258-.27.467-.465.56-.519.687-.698.687-.963 0-.206-.023-.31-.096-.31zm.943 1.95l-.339.338c-.19.18-.529.402-.761.497l-.046.02-.003.005-.01.01c-.009.007-.013.008-.02.011a3.432 3.432 0 01-.282.093 3.058 3.058 0 01-.65.115 1.035 1.035 0 01-.31-.027.364.364 0 01-.218-.144c-.048-.074-.062-.173-.035-.295a1.11 1.11 0 01.095-.25l-3.197 2.526h4.252l.508-.582c.698-.814 1.016-1.396 1.016-1.894z"
+            ></path></svg
+          >styled-components</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #161618">
+            <path
+              d="M11.52 24a7.68 7.68 0 0 1-7.68-7.68 7.68 7.68 0 0 1 7.68-7.68V24Zm0-24v7.68H3.84V0h7.68Zm4.8 7.68a3.84 3.84 0 1 1 0-7.68 3.84 3.84 0 0 1 0 7.68Z"
+            ></path></svg
+          >Radix</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #e34f26">
+            <path
+              d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"
+            ></path></svg
+          >HTML</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #663399">
+            <path
+              d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"
+            ></path></svg
+          >CSS</span
+        ><span class="separator" aria-hidden="true"></span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #f24e1e">
+            <path
+              d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"
+            ></path></svg
+          >Figma</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #5e6ad2">
+            <path
+              d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"
+            ></path></svg
+          >Linear</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #181717">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+            ></path></svg
+          >GitHub</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #000000">
+            <path d="m12 1.608 12 20.784H0Z"></path></svg
+          >Vercel</span
+        ><span class="separator" aria-hidden="true"></span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #3178c6">
+            <path
+              d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"
+            ></path></svg
+          >TypeScript</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #f7df1e">
+            <path
+              d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"
+            ></path></svg
+          >JavaScript</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #61dafb">
+            <path
+              d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
+            ></path></svg
+          >React</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #000000">
+            <path
+              d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"
+            ></path></svg
+          >Next.js</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #5fa04e">
+            <path
+              d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"
+            ></path></svg
+          >Node.js</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #00add8">
+            <path
+              d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"
+            ></path></svg
+          >Go</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #47a248">
+            <path
+              d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"
+            ></path></svg
+          >MongoDB</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #06b6d4">
+            <path
+              d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"
+            ></path></svg
+          >Tailwind</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #cc6699">
+            <path
+              d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zM9.615 15.998c.175.645.156 1.248-.024 1.792l-.065.18c-.024.061-.052.12-.078.176-.14.29-.326.56-.555.81-.698.759-1.672 1.047-2.09.805-.45-.262-.226-1.335.584-2.19.871-.918 2.12-1.509 2.12-1.509v-.003l.108-.061zm9.911-10.861c-.542-2.133-4.077-2.834-7.422-1.645-1.989.707-4.144 1.818-5.693 3.267C4.568 8.48 4.275 9.98 4.396 10.607c.427 2.211 3.457 3.657 4.703 4.73v.006c-.367.18-3.056 1.529-3.686 2.925-.675 1.47.105 2.521.615 2.655 1.575.436 3.195-.36 4.065-1.649.84-1.261.766-2.881.404-3.676.496-.135 1.08-.195 1.83-.104 2.101.24 2.521 1.56 2.43 2.1-.09.539-.523.854-.674.944-.15.091-.195.12-.181.181.015.09.091.09.21.075.165-.03 1.096-.45 1.141-1.471.045-1.29-1.186-2.729-3.375-2.7-.9.016-1.471.091-1.875.256-.03-.045-.061-.075-.105-.105-1.35-1.455-3.855-2.475-3.75-4.41.03-.705.285-2.564 4.8-4.814 3.705-1.846 6.661-1.335 7.171-.21.733 1.604-1.576 4.59-5.431 5.024-1.47.165-2.235-.404-2.431-.615-.209-.225-.239-.24-.314-.194-.12.06-.045.255 0 .375.12.3.585.825 1.396 1.095.704.225 2.43.359 4.5-.45 2.324-.899 4.139-3.405 3.614-5.505l.073.067z"
+            ></path></svg
+          >Sass</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #db7093">
+            <path
+              d="M16.214 6.762l-.075.391c-.116.741-.074.953.244 1.228l.307.254-.318 1.418c-.19.846-.423 1.555-.571 1.788-.127.201-.275.497-.307.656-.053.19-.233.381-.508.55-.243.138-.72.508-1.058.805-.27.243-.456.392-.557.456l-.33.261c-.106.17-.166.307-.189.411-.023.107-.01.178.024.23.033.05.09.085.168.107a.954.954 0 00.282.023 3 3 0 00.632-.112c.07-.019.125-.037.173-.053.074-.091.245-.263.548-.562.804-.793 1.111-1.227.794-1.11-.117.042-.064-.064.137-.276.424-.413.667-1.037 1.175-2.994.402-1.545.402-1.567.698-1.567.139 0 .532.024.532.024V6.762h-.902zm3.839 3.165c-.064 0-.17.096-.233.202-.116.19.021.306 1.767 1.396 1.037.657 1.873 1.217 1.852 1.26-.021.031-.868.582-1.883 1.217-1.842 1.142-1.852 1.153-1.683 1.386.212.275 0 .37 2.391-1.122L24 13.155v-.836l-1.937-1.196c-1.047-.656-1.957-1.185-2.01-1.196zm-16.085.117c-.053 0-.963.54-2.01 1.185L0 12.425v.836l1.947 1.217c1.08.666 1.99 1.217 2.032 1.217.042 0 .127-.096.212-.212.127-.201.02-.286-1.768-1.418C.72 12.996.54 12.848.71 12.732c.106-.074.91-.572 1.778-1.111 1.979-1.217 1.873-1.133 1.714-1.387-.063-.105-.17-.2-.233-.19zm8.684.023c-.292-.002-.92.443-2.8 1.978-.081.193-.088.326-.051.412.024.059.068.1.129.13.06.03.138.048.224.055.171.015.373-.012.536-.044l.11-.025a.386.386 0 01.144-.118c.116-.064.603-.508 1.09-.984.857-.868 1.058-1.26.709-1.387a.24.24 0 00-.09-.017zm2.196.603c-.257.007-.72.305-1.513.938-.398.323-.65.497-.785.533l-.524.414c-.197.36-.226.583-.174.706a.25.25 0 00.138.134.644.644 0 00.24.045 2.18 2.18 0 00.58-.085 3.466 3.466 0 00.291-.092l.029-.012.053-.028c.1-.129.33-.372.618-.652.91-.878 1.375-1.502 1.28-1.735-.043-.113-.117-.17-.233-.166zm-2.424 1.08c-.074.008-.24.136-.539.398-.432.382-.903.602-1.066.504a3.97 3.97 0 01-.114.024c-.166.033-.373.06-.558.045a.708.708 0 01-.252-.063.337.337 0 01-.168-.17c-.037-.09-.037-.202.005-.345l-.65.534-1.471 1.217V15.867l4.82-3.797a.41.41 0 01.016-.123c.037-.134.035-.202-.023-.196zm2.074.639c-.073 0-.195.103-.39.31-.265.283-.682.557-.903.613l-.034.018a2.191 2.191 0 01-.11.042c-.06.02-.138.044-.228.068-.18.049-.404.094-.604.089a.732.732 0 01-.275-.054.344.344 0 01-.184-.18c-.058-.139-.035-.334.092-.611L7.61 16.033v1.205h1.868l3.962-3.112c.103-.114.258-.27.467-.465.56-.519.687-.698.687-.963 0-.206-.023-.31-.096-.31zm.943 1.95l-.339.338c-.19.18-.529.402-.761.497l-.046.02-.003.005-.01.01c-.009.007-.013.008-.02.011a3.432 3.432 0 01-.282.093 3.058 3.058 0 01-.65.115 1.035 1.035 0 01-.31-.027.364.364 0 01-.218-.144c-.048-.074-.062-.173-.035-.295a1.11 1.11 0 01.095-.25l-3.197 2.526h4.252l.508-.582c.698-.814 1.016-1.396 1.016-1.894z"
+            ></path></svg
+          >styled-components</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #161618">
+            <path
+              d="M11.52 24a7.68 7.68 0 0 1-7.68-7.68 7.68 7.68 0 0 1 7.68-7.68V24Zm0-24v7.68H3.84V0h7.68Zm4.8 7.68a3.84 3.84 0 1 1 0-7.68 3.84 3.84 0 0 1 0 7.68Z"
+            ></path></svg
+          >Radix</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #e34f26">
+            <path
+              d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"
+            ></path></svg
+          >HTML</span
+        ><span class="tech-chip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" style="--brand-color: #663399">
+            <path
+              d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"
+            ></path></svg
+          >CSS</span
+        ><span class="separator" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="section-title timeline-title">
+        <h2>Trajetória</h2>
+        <p>
+          Product Designer com formação em Engenharia de Software e experiência prévia como desenvolvedora.
+        </p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="timeline-rail"><i id="timeline-progress"></i></div>
+        <div class="timeline-item">
+          <time>2023</time>
+          <div>
+            <b>Inova Company · Desenvolvedora Front-end</b>
+            <p>
+              Criação de landing pages e interfaces para clientes de diversos segmentos, adaptando a
+              experiência ao público e aos objetivos de cada projeto.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <time>2023 – 2026</time>
+          <div>
+            <b>CET Logistics · Desenvolvedora Front-end</b>
+            <p>
+              Construção de interfaces de produto que apoiam a operação no dia a dia, reduzindo o trabalho
+              manual e transformando processos morosos em soluções simples e rápidas de adotar.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <time>2026 – atual</time>
+          <div>
+            <b>Abbiamo · Product Designer</b>
+            <p>
+              Implantação e acompanhamento de clientes B2B, com pesquisa junto às operações, onboardings e
+              treinamentos. Feedbacks de produto e usabilidade transformados em melhorias priorizadas com
+              Produto e Engenharia, do protótipo à validação das entregas.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <time>Dez/2026</time>
+          <div>
+            <b>Engenharia de Software</b>
+            <p>Conclusão da graduação.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <time>Fev/2027</time>
+          <div>
+            <b>Pós-graduação</b>
+            <p>Início da pós-graduação em Arquitetura de Software.</p>
+          </div>
+        </div>
+      </div>
+      <section class="contact" id="contact">
+        <a class="email" href="mailto:larisn@outlook.com.br">larisn@outlook.com.br</a>
+        <div class="contact-links">
+          <a class="pill-link" href="https://www.linkedin.com/in/larisn/">LinkedIn ↗</a
+          ><a class="pill-link" href="https://github.com/larisn">GitHub ↗</a>
+        </div>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
 </html>
