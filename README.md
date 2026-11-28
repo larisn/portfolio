@@ -1,24 +1,11 @@
 
 <h1 align="center">
-<img src="assets/favicon.svg" width="50px"><br>Portfólio - larisn
+<img src="assets/favicon.svg" width="50px"><br>Portfólio - Larissa Santos
 </h1>
 <br>
 
-<h3 align="center">
-👑 Preview - Desktop
-</h3>
-
 ![Desktop](https://github.com/larisn/portfolio/blob/main/assets/img/preview-pc.png)
-<br>
-<br>
 
-<h3 align="center">
-👑 Preview - Mobile e Tablet
-</h3>
-<br>
-
-&ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; <img src="assets/img/preview-mobile.png" width="200px"> &ensp; &ensp; &ensp; <img src="assets/img/preview-tablet.png" width="293px">
-<br>
 <br>
 
 <div align="center">
