@@ -567,9 +567,26 @@ a:focus-visible {
   animation-duration: 6s;
   animation-delay: -5s;
 }
+.float-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+.float-layer > * {
+  pointer-events: auto;
+}
+.has-float-layers .floating-card,
+.has-float-layers .frame {
+  animation: none;
+}
+.hero.is-paused .float-layer {
+  animation-play-state: paused;
+}
 @keyframes float {
   50% {
-    margin-top: -6px;
+    transform: translateY(-14px);
   }
 }
 .grid-glow {
@@ -596,7 +613,8 @@ a:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-card,
-  .frame {
+  .frame,
+  .float-layer {
     animation: none;
   }
   .hero-cursor {

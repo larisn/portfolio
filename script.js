@@ -511,6 +511,29 @@ function setupThemeToggle() {
   showIcon();
 }
 
+// Each floating card moves inside its own unrotated layer: the movement stays smooth
+// and the rotated text is drawn sharp inside that layer.
+function setupHeroFloat() {
+  const hero = document.getElementById("home");
+  const cards = hero.querySelectorAll(".hero-canvas .floating-card, .hero-canvas .frame");
+
+  cards.forEach((card) => {
+    const { animationDuration, animationDelay } = getComputedStyle(card);
+    const layer = document.createElement("div");
+    layer.className = "float-layer";
+    layer.style.animationDuration = animationDuration;
+    layer.style.animationDelay = animationDelay;
+    card.before(layer);
+    layer.append(card);
+  });
+
+  hero.classList.add("has-float-layers");
+
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle("is-paused", !entry.isIntersecting);
+  }).observe(hero);
+}
+
 const runWhenPresent = (selector, setup) => {
   if (document.querySelector(selector)) setup();
 };
@@ -518,6 +541,7 @@ const runWhenPresent = (selector, setup) => {
 runWhenPresent(".theme-toggle", setupThemeToggle);
 runWhenPresent("#home", setupHeroGlow);
 runWhenPresent("#home", setupHeroCursorTour);
+runWhenPresent("#home", setupHeroFloat);
 runWhenPresent(".logs-screen", setupLogsPreview);
 runWhenPresent("#prototype", setupCodeLens);
 runWhenPresent("#practice", setupHorizontalScroll);
