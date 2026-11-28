@@ -583,6 +583,69 @@ function setupHeroFloat() {
   }).observe(hero);
 }
 
+// The support message types itself, then the attachment and the manual steps appear one by one.
+function setupManualFlowAnimation() {
+  const flow = document.querySelector(".before-flow");
+  const message = flow.querySelector(".chat-message p");
+  const fullText = message.textContent.trim();
+  const revealItems = [
+    flow.querySelector(".attachment"),
+    ...flow.querySelectorAll(".manual-steps li"),
+    flow.querySelector(".repeat-count"),
+  ];
+  const TYPING_SPEED = 28;
+  const STEP_DELAY = 320;
+
+  const typedText = document.createElement("span");
+  const pendingText = document.createElement("span");
+  pendingText.className = "pending-text";
+  message.replaceChildren(typedText, pendingText);
+
+  let timers = [];
+  const clearTimers = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+  };
+
+  const showText = (length) => {
+    typedText.textContent = fullText.slice(0, length);
+    pendingText.textContent = fullText.slice(length);
+  };
+
+  const reset = () => {
+    clearTimers();
+    showText(0);
+    revealItems.forEach((item) => item.classList.remove("is-shown"));
+  };
+
+  const play = () => {
+    reset();
+    for (let length = 1; length <= fullText.length; length++) {
+      timers.push(setTimeout(() => showText(length), length * TYPING_SPEED));
+    }
+    const typingEnd = fullText.length * TYPING_SPEED + 250;
+    revealItems.forEach((item, index) => {
+      timers.push(setTimeout(() => item.classList.add("is-shown"), typingEnd + index * STEP_DELAY));
+    });
+  };
+
+  if (prefersReducedMotion) {
+    showText(fullText.length);
+    revealItems.forEach((item) => item.classList.add("is-shown"));
+    return;
+  }
+
+  flow.classList.add("is-animated");
+  reset();
+  new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) play();
+      else reset();
+    },
+    { threshold: 0.45 },
+  ).observe(flow);
+}
+
 const runWhenPresent = (selector, setup) => {
   if (document.querySelector(selector)) setup();
 };
@@ -592,6 +655,7 @@ runWhenPresent("#home", setupHeroGlow);
 runWhenPresent("#home", setupHeroCursorTour);
 runWhenPresent("#home", setupHeroFloat);
 runWhenPresent(".logs-screen", setupLogsPreview);
+runWhenPresent(".before-flow", setupManualFlowAnimation);
 runWhenPresent("#prototype", setupCodeLens);
 runWhenPresent("#practice", setupHorizontalScroll);
 runWhenPresent("#cases", setupCaseAnimations);

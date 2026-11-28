@@ -2475,6 +2475,24 @@ a:focus-visible {
   background-size: 24px 24px;
   color: #141418;
 }
+.before-flow .pending-text {
+  visibility: hidden;
+}
+.before-flow.is-animated .attachment,
+.before-flow.is-animated .manual-steps li,
+.before-flow.is-animated .repeat-count {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.before-flow.is-animated .attachment.is-shown,
+.before-flow.is-animated .manual-steps li.is-shown,
+.before-flow.is-animated .repeat-count.is-shown {
+  opacity: 1;
+  transform: none;
+}
 .before-flow .chat-message {
   background: #ffffff;
   border-radius: 14px 14px 14px 4px;
