@@ -2756,7 +2756,19 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
   .case-study-section {
-    grid-template-columns: 1fr;
+    display: block;
+    position: relative;
+  }
+  .step-number {
+    position: absolute;
+    left: 0;
+    top: 40px;
+    padding-top: 0;
+    line-height: 32px;
+  }
+  .case-study-section h2 {
+    padding-left: 34px;
+    line-height: 32px;
   }
 }
 .prototype-case-link {
@@ -2804,4 +2816,31 @@ a:focus-visible {
   color: #2f5fc4;
   background: #eaf0ff;
   border-color: #d3defb;
+}
+@media (max-width: 860px) {
+  .process {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 30px;
+  }
+  .process-step {
+    padding: 0 0 0 38px;
+  }
+  .process-step::before {
+    top: 3px;
+  }
+  .track-end {
+    display: none;
+  }
+  .section-title.process-title {
+    margin-top: 40px;
+  }
+  .process-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 22px;
+    bottom: -33px;
+    width: 1px;
+    background: var(--border);
+  }
 }
