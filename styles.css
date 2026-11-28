@@ -2617,6 +2617,19 @@ a:focus-visible {
   color: #141418;
   font-weight: 600;
 }
+@media (max-width: 600px) {
+  .details-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .details-actions span {
+    white-space: nowrap;
+  }
+  .details-code {
+    overflow-x: auto;
+  }
+}
 .details-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

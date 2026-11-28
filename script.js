@@ -503,7 +503,7 @@ function setupThemeToggle() {
   button.addEventListener("click", () => {
     const nextTheme = currentTheme() === "dark" ? "light" : "dark";
     root.dataset.theme = nextTheme;
-    localStorage.setItem("theme", nextTheme);
+    sessionStorage.setItem("theme", nextTheme);
     showIcon();
   });
 

@@ -17,7 +17,8 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <script>
-      document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+      localStorage.removeItem("theme");
+      document.documentElement.dataset.theme = sessionStorage.getItem("theme") || "dark";
     </script>
   </head>
   <body class="case-study-page">
@@ -43,7 +44,8 @@
           ></path>
           <rect x="22.5" y="29" width="15" height="7" rx="3.5" fill="#1B1F23"></rect>
           <rect
-            x="31" y="14"
+            x="31"
+            y="14"
             width="6"
             height="6"
             rx="1.2"
