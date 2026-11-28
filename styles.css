@@ -2759,3 +2759,18 @@ a:focus-visible {
 :root[data-theme="light"] .details-code .token-number {
   color: #c2410c;
 }
+.logs-preview .webhook-name {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  color: #93b4ff;
+  background: rgba(96, 140, 255, 0.12);
+  border: 1px solid rgba(96, 140, 255, 0.22);
+}
+:root[data-theme="light"] .logs-preview .webhook-name {
+  color: #2f5fc4;
+  background: #eaf0ff;
+  border-color: #d3defb;
+}
