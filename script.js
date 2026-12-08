@@ -104,7 +104,68 @@ function setupHeroCursorTour() {
 
 /* ---------- Case cover animations ---------- */
 
+// Pastes the declaration key, then fills series and number from it, like the real order form.
+async function playContentDeclaration(container, isRunning) {
+  const keyField = container.querySelector(".key-value");
+  const fullKey = keyField.textContent.trim();
+  const autoFields = [...container.querySelectorAll(".auto-field")];
+  const autoValues = autoFields.map((field) => field.querySelector("span").textContent);
+  const notes = [".auto-note", ".valid-badge"].map((selector) => container.querySelector(selector));
+
+  while (isRunning()) {
+    keyField.textContent = "";
+    autoFields.forEach((field) => {
+      field.classList.remove("is-filled");
+      field.querySelector("span").textContent = "";
+    });
+    notes.forEach((note) => note.classList.add("is-hidden"));
+    await wait(500);
+
+    // The key is pasted in one go, as nobody types 44 digits by hand.
+    keyField.classList.add("is-typing");
+    await wait(450);
+    if (!isRunning()) return;
+    keyField.textContent = fullKey;
+    await wait(250);
+    keyField.classList.remove("is-typing");
+    await wait(300);
+
+    for (const [index, field] of autoFields.entries()) {
+      if (!isRunning()) return;
+      field.querySelector("span").textContent = autoValues[index];
+      field.classList.add("is-filled");
+      await wait(350);
+    }
+    for (const note of notes) {
+      if (!isRunning()) return;
+      note.classList.remove("is-hidden");
+      await wait(500);
+    }
+    await wait(2600);
+  }
+}
+
+// On the case study page the same form plays while it is on screen.
+function setupDeclarationDemo() {
+  const figure = document.querySelector(".dce-figure");
+  const initialMarkup = figure.innerHTML;
+  let runId = 0;
+
+  new IntersectionObserver(
+    ([entry]) => {
+      runId++;
+      figure.innerHTML = initialMarkup;
+      if (!entry.isIntersecting || prefersReducedMotion) return;
+      const currentRun = runId;
+      playContentDeclaration(figure, () => currentRun === runId);
+    },
+    { threshold: 0.4 },
+  ).observe(figure);
+}
+
 const caseAnimations = {
+  fiscal: playContentDeclaration,
+
   async onboarding(cover, isRunning) {
     const options = [...cover.querySelectorAll(".option")];
     const progressLabels = cover.querySelectorAll(".progress-meta span");
@@ -656,6 +717,7 @@ runWhenPresent("#home", setupHeroCursorTour);
 runWhenPresent("#home", setupHeroFloat);
 runWhenPresent(".logs-screen", setupLogsPreview);
 runWhenPresent(".before-flow", setupManualFlowAnimation);
+runWhenPresent(".dce-figure", setupDeclarationDemo);
 runWhenPresent("#prototype", setupCodeLens);
 runWhenPresent("#practice", setupHorizontalScroll);
 runWhenPresent("#cases", setupCaseAnimations);
