@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DC-e em todos os canais de pedido · Estudo de caso · Larissa Santos</title>
+    <meta
+      name="description"
+      content="Estudo de caso: como uma nova exigência fiscal virou requisitos de produto para todos os canais de criação de pedido."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50' width='30' height='30' aria-hidden='true'>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&family=Caveat:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      localStorage.removeItem("theme");
+      document.documentElement.dataset.theme = sessionStorage.getItem("theme") || "dark";
+    </script>
+  </head>
+  <body class="case-study-page">
+    <div class="logo-bar case-study-bar">
+      <a href="index.html" class="back-home" aria-label="Voltar para o início"
+        ><svg
+          width="40"
+          height="40"
+          aria-label="Larissa Santos"
+          role="img"
+          viewBox="0 0 50 50"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect x="0.5" y="0.7" width="48.8" height="48.3" rx="18" fill="#FFD392"></rect>
+          <path
+            d="M16.5 32.5V18.5Q16.5 15 20 15H22.5"
+            fill="none"
+            stroke="#1B1F23"
+            stroke-width="7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <rect x="22.5" y="29" width="15" height="7" rx="3.5" fill="#1B1F23"></rect>
+          <rect
+            x="31"
+            y="14"
+            width="6"
+            height="6"
+            rx="1.2"
+            transform="rotate(45 34 17)"
+            fill="#1B1F23"
+          ></rect></svg
+      ></a>
+      <button class="theme-toggle" type="button" aria-label="Alternar tema claro e escuro">
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          />
+        </svg>
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        </svg>
+      </button>
+    </div>
+    <main class="container case-study">
+      <header class="case-study-hero">
+        <a class="back-link" href="index.html#practice">← Voltar ao portfólio</a>
+        <small>Estudo de caso · Product Requirements</small>
+        <h1>Nova exigência fiscal em todos os canais de pedido</h1>
+        <p class="case-study-lead">
+          Uma regra da SEFAZ passou a exigir a Declaração de Conteúdo Eletrônica (DC-e) em envios sem nota
+          fiscal. Com prazo curto e os primeiros envios já travando, mapeei a regra do zero e a transformei em
+          requisitos para toda a plataforma, entregues antes de a obrigatoriedade começar a valer.
+        </p>
+        <dl class="case-study-meta">
+          <div>
+            <dt>Meu papel</dt>
+            <dd>Product Designer</dd>
+          </div>
+          <div>
+            <dt>O que fiz</dt>
+            <dd>Mapeamento da regra, requisitos, decisões de interface e handoff</dd>
+          </div>
+          <div>
+            <dt>Com quem</dt>
+            <dd>Produto e Engenharia</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Em produção</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="case-study-section">
+        <span class="step-number">01</span>
+        <div>
+          <h2>Contexto</h2>
+          <p>
+            A partir de abril, todo envio sem Nota Fiscal Eletrônica passou a precisar de uma Declaração de
+            Conteúdo Eletrônica, por exigência da SEFAZ. A plataforma só tinha o campo de nota fiscal: quem
+            enviava sem nota simplesmente deixava esse campo vazio.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-study-section">
+        <span class="step-number">02</span>
+        <div>
+          <h2>O problema, com urgência</h2>
+          <p>
+            Com a data se aproximando, os efeitos já começavam a aparecer: pedidos sem DC-e travavam na
+            geração da etiqueta na transportadora, e um cliente já estava tendo muitos problemas com isso.
+            Todos os outros clientes que enviavam sem nota fiscal seriam os próximos.
+          </p>
+          <p>
+            A pressão vinha de todos os lados, com o time e os clientes perguntando quando a plataforma
+            estaria de acordo com a SEFAZ. Recebi a demanda sem especificação: era preciso entender a regra,
+            decidir como ela entraria no sistema e entregar algo pronto para a engenharia desenvolver.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-study-section">
+        <span class="step-number">03</span>
+        <div>
+          <h2>Mapeando a regra</h2>
+          <p>
+            Comecei entendendo como a DC-e funciona e quem poderia emiti-la, com base na regra da SEFAZ e na
+            documentação técnica da transportadora sobre a DC-e, que repassei ao time. Cheguei a dois
+            cenários, e a solução precisava atender os dois sem quebrar o fluxo de quem já usava a plataforma.
+          </p>
+          <div class="scope-columns">
+            <div>
+              <small>O cliente não emite a DC-e</small>
+              <ul>
+                <li>Cria o pedido normalmente, como já fazia</li>
+                <li>A transportadora emite a DC-e com os dados do pedido</li>
+                <li>Nenhuma mudança no fluxo dele</li>
+              </ul>
+            </div>
+            <div>
+              <small>O cliente emite a própria DC-e</small>
+              <ul>
+                <li>Informa os dados da DC-e na criação do pedido</li>
+                <li>Os dados são validados e seguem para a transportadora</li>
+                <li>A transportadora não emite outra DC-e, evitando duas declarações para o mesmo envio</li>
+              </ul>
+            </div>
+          </div>
+          <p>Como um pedido pode ser criado de várias formas, a regra precisava valer em todos os canais:</p>
+          <ul class="feature-list">
+            <li><b>API pública</b>, com os novos campos opcionais na criação do pedido</li>
+            <li><b>Formulário manual</b>, com uma opção para informar a DC-e</li>
+            <li><b>Planilhas CSV e XLSX</b>, com colunas opcionais</li>
+            <li><b>XML</b>, com leitura automática dos dados</li>
+            <li><b>Integrações de pedido</b>, recebendo os dados dos provedores</li>
+            <li><b>Transportadoras externas</b>, recebendo a DC-e para emitir o frete</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-study-section">
+        <span class="step-number">04</span>
+        <div>
+          <h2>A decisão de interface</h2>
+          <p>
+            Ninguém deveria digitar uma chave de 44 dígitos. Por isso, a regra foi priorizar o input
+            automático na plataforma caso a DC-e chegasse pela API, pelas integrações ou pelo XML. O
+            formulário ficou como exceção para os embarcadores que utilizam o fluxo de criação de pedidos
+            manual.
+          </p>
+          <p>
+            Nesse caso, informar a chave é inevitável, e a decisão foi como tornar isso o mais simples e
+            seguro possível: um campo único para a chave ou três campos separados, com chave, série e número.
+          </p>
+          <div class="scope-columns">
+            <div class="is-next">
+              <small>Campo único</small>
+              <ul>
+                <li>Mais simples de mostrar na tela</li>
+                <li>Série e número escondidos dentro da chave</li>
+                <li>Sem como conferir se os dados batem</li>
+              </ul>
+            </div>
+            <div>
+              <small>Três campos: a chave preenche série e número</small>
+              <ul>
+                <li>O cliente insere a chave e o resto se preenche</li>
+                <li>Série e número conferidos contra a chave</li>
+                <li>Formato que as transportadoras e a SEFAZ esperam</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            Escolhi os três campos: o cliente só insere a chave, que é limpa de pontos e espaços
+            automaticamente, e a plataforma preenche e confere série e número. Isso evita pedidos com dados
+            divergentes, que seriam rejeitados na emissão do frete.
+          </p>
+          <p>
+            No formulário, série e número ficam bloqueados para edição e funcionam como confirmação visual: em
+            vez de conferir uma sequência de 44 dígitos, o cliente bate o olho no número e confirma se colou a
+            DC-e daquele pedido, e não a de outro pedido, um erro que passaria em todas as validações, porque
+            a chave continua sendo válida. Separados, eles também seguem o mesmo formato da API e das
+            planilhas, onde são enviados em campos próprios.
+          </p>
+        </div>
+      </section>
+
+      <figure class="case-study-figure dce-figure">
+        <div class="declaration-form">
+          <div class="form-head"><b>Novo pedido</b><span class="form-note">Envio sem nota fiscal</span></div>
+          <label class="declaration-toggle"><i class="checkbox"></i>Informar dados da DC-e manualmente</label>
+          <div class="key-field">
+            <small>Chave da DC-e</small>
+            <span class="mono key-value">3526 0400 0000 0000 0000 9900 1000 0001 9110 0000 0000</span>
+          </div>
+          <div class="split-fields">
+            <div class="auto-field"><small>Série</small><span class="mono">001</span></div>
+            <div class="auto-field"><small>Número</small><span class="mono">000000191</span></div>
+          </div>
+          <span class="auto-note">Série e número preenchidos pela chave</span>
+          <span class="valid-badge">✓ DC-e válida</span>
+        </div>
+        <figcaption>Representação do campo: a chave preenche série e número automaticamente.</figcaption>
+      </figure>
+
+      <section class="case-study-section">
+        <span class="step-number">05</span>
+        <div>
+          <h2>Regras de validação do campo</h2>
+          <p>
+            Como qualquer erro de digitação faria o frete ser rejeitado, especifiquei o comportamento do campo
+            para cada situação que o cliente poderia criar:
+          </p>
+          <ul class="rule-list">
+            <li>
+              <span>Chave com pontos ou espaços</span
+              ><span>A pontuação é removida e ficam só os 44 números</span>
+            </li>
+            <li>
+              <span>Chave com menos de 44 dígitos</span
+              ><span>Mostra o erro e não preenche série e número</span>
+            </li>
+            <li>
+              <span>Chave de outro documento, como uma nota fiscal</span
+              ><span>Avisa que a chave não pertence a uma DC-e</span>
+            </li>
+            <li>
+              <span>Série ou número enviados sem os zeros, pela API ou planilha</span
+              ><span>Completa com zeros à esquerda ao sair do campo</span>
+            </li>
+            <li>
+              <span>Série ou número diferentes da chave, pela API ou planilha</span
+              ><span>Impede a criação do pedido</span>
+            </li>
+            <li>
+              <span>Planilha com erro em uma linha</span
+              ><span>Só aquela linha falha, com o motivo, e o resto é importado</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-study-section">
+        <span class="step-number">06</span>
+        <div>
+          <h2>Handoff para a engenharia</h2>
+          <p>
+            Documentei tudo no Linear: os dois cenários, as regras de cada canal, as validações e os critérios
+            de aceite. A especificação chegou pronta para a engenharia, que a dividiu em nove entregas entre
+            banco de dados, API, painel, integrações, transportadoras, documentação e um deploy coordenado.
+          </p>
+          <p>
+            A funcionalidade foi entregue antes de a obrigatoriedade começar a valer, mesmo com várias frentes
+            mudando no meio do caminho.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-study-section">
+        <span class="step-number">07</span>
+        <div>
+          <h2>Resultado</h2>
+          <div class="results">
+            <div>
+              <b>De acordo com a SEFAZ</b>
+              <p>Os envios sem nota fiscal seguem com a DC-e, sem travar na transportadora.</p>
+            </div>
+            <div>
+              <b>Sem quebrar o fluxo</b>
+              <p>Quem não emite a DC-e continuou criando pedidos como antes.</p>
+            </div>
+            <div>
+              <b>Todos os canais</b>
+              <p>API, formulário, planilhas, XML e integrações passaram a aceitar a DC-e.</p>
+            </div>
+          </div>
+          <p>
+            Depois do lançamento, os clientes que tinham aberto chamados por erro na geração da etiqueta
+            passaram a usar a funcionalidade e não voltaram a relatar o problema.
+          </p>
+          <p>
+            Hoje a funcionalidade está em produção, disponível para as mais de 50 marcas atendidas pela
+            plataforma, que seguem despachando pedidos sem nota fiscal em conformidade com a SEFAZ, sem envios
+            barrados na transportadora e sem processos manuais por fora.
+          </p>
+        </div>
+      </section>
+
+      <footer class="case-study-footer">
+        <a class="pill-link" href="index.html#practice">← Voltar ao portfólio</a>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
