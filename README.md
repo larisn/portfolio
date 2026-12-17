@@ -37,6 +37,48 @@ Para o desenvolvimento deste site utilizei as seguintes tecnologias:
 
 ---
 
+## 🚀 Como rodar localmente
+
+O site é estático, sem etapa de build. Na raiz do projeto, rode um servidor local:
+
+```bash
+npx serve .
+# ou
+python3 -m http.server 8000
+```
+
+Depois abra `http://localhost:3000` (serve) ou `http://localhost:8000` (Python).
+
+---
+
+## 🗂️ Estrutura
+
+```
+index.html                 Página principal
+logs.html, dce.html        Páginas dos estudos de caso
+styles.css                 Estilos de todas as páginas
+script.js                  Interações e animações gerais
+data/cases.js              Ordem dos cases, "Do problema à solução" e "Trajetória"
+components/cases/*.js      Um arquivo por case: markup do card e animação do mockup
+components/render.js       Monta cases, processo e trajetória no index.html
+assets/                    Favicon e imagens
+```
+
+### Adicionar um novo estudo de caso
+
+1. Crie `components/cases/<nome>.js` registrando `caseComponents.<id>` com `markup` e, se houver, `animate`.
+2. Adicione o `<id>` em `caseOrder` dentro de `data/cases.js`.
+3. Inclua o novo arquivo no `index.html`, antes de `components/render.js`.
+4. Se o case tiver página própria, crie o `.html` e aponte o `case-link` do card para ela.
+
+---
+
+## ☁️ Deploy
+
+O deploy é automático na Vercel a cada push na branch `main`. Não há comando de build nem diretório de saída: a Vercel publica os arquivos da raiz.
+
+---
+
 ## 🎐 Licença
 Esse projeto está sob licença. Clique no arquivo [LICENÇA](https://github.com/larisn/larisn/blob/main/LICENSE.md) para ver mais detalhes.
 
