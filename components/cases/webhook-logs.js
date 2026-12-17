@@ -50,6 +50,12 @@ caseComponents.webhooks = {
         Produto de consulta de status, visualização do log, tipo de execução e reenvio do
         webhook, levado para produção.
       </dd>
+      <dt>Métricas</dt>
+      <dd>
+        Entre as contas que configuraram webhooks, 37% abriram os logs. Das contas que abriram,
+        39% voltaram em mais de um mês. A base são só contas que usam webhook, já que muitos
+        clientes atualizam o status pela API.
+      </dd>
     </dl>
     <ul class="case-tags">
       <li>Self-service</li>
