@@ -11,11 +11,11 @@ const portfolioData = {
   ],
 
   timeline: [
-    { period: "2023", title: "Inova Company · Desenvolvedora Front-end", description: "Criação de landing pages e interfaces para clientes de diversos segmentos, adaptando a experiência ao público e aos objetivos de cada projeto." },
-    { period: "2023 – 2026", title: "CET Logistics · Desenvolvedora Front-end", description: "Construção de interfaces de produto que apoiam a operação no dia a dia, reduzindo o trabalho manual e transformando processos morosos em soluções simples e rápidas de adotar." },
-    { period: "2026 – atual", title: "Abbiamo · Product Designer", description: "Pesquisa das dores de usuários B2B e mapeamento de jornadas para identificar fricções na experiência, com desenho de fluxos e soluções, testes e acompanhamento para identificar melhorias no produto." },
-    { period: "Dez/2026", title: "Engenharia de Software", description: "Conclusão da graduação." },
     { period: "Fev/2027", title: "Pós-graduação", description: "Início da pós-graduação em Arquitetura de Software." },
+    { period: "Dez/2026", title: "Engenharia de Software", description: "Conclusão da graduação." },
+    { period: "2026 – atual", title: "Abbiamo · Product Designer", description: "Pesquisa das dores de usuários B2B e mapeamento de jornadas para identificar fricções na experiência, com desenho de fluxos e soluções, testes e acompanhamento para identificar melhorias no produto." },
+    { period: "2023 – 2026", title: "CET Logistics · Desenvolvedora Front-end", description: "Construção de interfaces de produto que apoiam a operação no dia a dia, reduzindo o trabalho manual e transformando processos morosos em soluções simples e rápidas de adotar." },
+    { period: "2023", title: "Inova Company · Desenvolvedora Front-end", description: "Criação de landing pages e interfaces para clientes de diversos segmentos, adaptando a experiência ao público e aos objetivos de cada projeto." },
   ],
 };
 

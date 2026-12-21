@@ -449,22 +449,45 @@ function setupScrollHighlights() {
   const timelineProgress = document.getElementById("timeline-progress");
   const process = document.getElementById("process");
 
-  const highlightVisible = (container, selector) => {
-    container.querySelectorAll(selector).forEach((item) => {
-      item.classList.toggle("is-active", item.getBoundingClientRect().top < window.innerHeight * 0.7);
-    });
+  const getTimelineProgress = (bounds) => {
+    const viewport = window.innerHeight;
+    const remainingScroll = document.documentElement.scrollHeight - viewport - window.scrollY;
+    const untilFull = Math.min(bounds.top - viewport * 0.25, remainingScroll - 40);
+    const untilStart = Math.min(bounds.bottom - viewport * 0.95, untilFull - viewport * 0.25);
+    return clamp(-untilStart / (untilFull - untilStart), 0, 1);
   };
 
   const update = () => {
     const bounds = timeline.getBoundingClientRect();
-    const progress = clamp((window.innerHeight * 0.7 - bounds.top) / bounds.height, 0, 1);
-    timelineProgress.style.height = `${progress * 100}%`;
-    highlightVisible(timeline, ".timeline-item");
-    highlightVisible(process, ".process-step");
+    timelineProgress.style.height = `${getTimelineProgress(bounds) * 100}%`;
+    const fillTop = timelineProgress.getBoundingClientRect().top;
+    timeline.querySelectorAll(".timeline-item").forEach((item) => {
+      const dotBottom = item.getBoundingClientRect().top + 23;
+      item.classList.toggle("is-active", fillTop <= dotBottom);
+    });
+    process.querySelectorAll(".process-step").forEach((step) => {
+      step.classList.toggle("is-active", step.getBoundingClientRect().top < window.innerHeight * 0.7);
+    });
   };
 
   window.addEventListener("scroll", update, { passive: true });
   update();
+}
+
+function setupMarquee() {
+  const row = document.getElementById("tech-marquee");
+  const marquee = row.parentElement;
+
+  new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) row.classList.add("is-running");
+    },
+    { rootMargin: "0px 0px -30% 0px" },
+  ).observe(marquee);
+
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) row.classList.remove("is-running");
+  }).observe(marquee);
 }
 
 function setupThemeToggle() {
@@ -591,4 +614,5 @@ runWhenPresent("#prototype", setupCodeLens);
 runWhenPresent("#journey-demo", setupJourneyDemo);
 runWhenPresent("#practice", setupHorizontalScroll);
 runWhenPresent("#cases", setupCaseAnimations);
+runWhenPresent("#tech-marquee", setupMarquee);
 runWhenPresent("#timeline", setupScrollHighlights);
