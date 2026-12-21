@@ -942,6 +942,9 @@ a:focus-visible {
   margin-top: clamp(64px, 7vw, 104px);
   margin-bottom: clamp(0px, 2vw, 32px);
 }
+.prototype.is-top-aligned {
+  align-items: start;
+}
 .prototype h2 {
   font-family: Syne, sans-serif;
   font-weight: 600;
@@ -971,7 +974,7 @@ a:focus-visible {
   --journey-line: light-dark(#b6b2a8, #5a5862);
   container-type: inline-size;
   cursor: default;
-  padding: clamp(12px, 2.4vw, 32px);
+  padding: clamp(12px, 1.8vw, 24px);
 }
 .journey-window {
   display: grid;
@@ -985,12 +988,12 @@ a:focus-visible {
 .journey-chat {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 16px;
+  gap: 14px;
+  padding: 14px;
   background: var(--card);
   border-bottom: 1px solid var(--border);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 .journey-prompt {
   padding: 12px 14px;
@@ -1023,10 +1026,10 @@ a:focus-visible {
 }
 .journey-tasks {
   list-style: none;
-  margin: 12px 0;
+  margin: 10px 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 .journey-tasks li {
   display: flex;
@@ -1107,7 +1110,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px;
+  padding: 8px 16px;
   font-size: 13px;
   background: var(--card);
   border-bottom: 1px solid var(--border);
@@ -1119,7 +1122,7 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  padding: 14px 10px;
+  padding: 12px 10px;
   overflow: visible;
 }
 .journey-chart.is-wide {
@@ -1253,8 +1256,9 @@ a:focus-visible {
   .journey-chat {
     border-bottom: 0;
     border-right: 1px solid var(--border);
-    font-size: 14px;
   }
+}
+@container (min-width: 880px) {
   .journey-composer {
     display: flex;
   }

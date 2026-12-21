@@ -1,6 +1,6 @@
 const journeyDemo = (() => {
   const NODE_WIDTH = 150;
-  const HALF_HEIGHT = { start: 21, end: 21, step: 21, error: 21, decision: 36 };
+  const HALF_HEIGHT = { start: 18, end: 18, step: 18, error: 18, decision: 32 };
   const STEP_DELAY = 170;
   const RESULT_HOLD = 6000;
 
@@ -33,27 +33,27 @@ const journeyDemo = (() => {
 
   const layouts = {
     wide: {
-      size: [560, 424],
-      note: [7, 372],
+      size: [560, 324],
+      note: [7, 283],
       positions: {
-        open: [82, 28], view: [280, 28], change: [478, 28],
-        support: [82, 122], call: [280, 122], deadline: [478, 122],
-        waitlist: [82, 222], slot: [280, 222], day: [478, 222],
-        notice: [82, 314], confirm: [280, 314], receipt: [478, 314],
-        done: [478, 396],
+        open: [82, 20], view: [280, 20], change: [478, 20],
+        support: [82, 94], call: [280, 94], deadline: [478, 94],
+        waitlist: [82, 170], slot: [280, 170], day: [478, 170],
+        notice: [82, 246], confirm: [280, 246], receipt: [478, 246],
+        done: [478, 304],
       },
     },
     narrow: {
-      size: [340, 584],
-      note: [5, 530],
+      size: [340, 522],
+      note: [5, 478],
       positions: {
-        open: [80, 28], view: [260, 28],
-        change: [260, 98],
-        call: [80, 184], deadline: [260, 184],
-        support: [80, 264], day: [260, 264],
-        waitlist: [80, 350], slot: [260, 350],
-        notice: [80, 430], confirm: [260, 430],
-        done: [80, 496], receipt: [260, 496],
+        open: [80, 20], view: [260, 20],
+        change: [260, 80],
+        call: [80, 156], deadline: [260, 156],
+        support: [80, 232], day: [260, 232],
+        waitlist: [80, 308], slot: [260, 308],
+        notice: [80, 384], confirm: [260, 384],
+        done: [80, 444], receipt: [260, 444],
       },
     },
   };
@@ -111,11 +111,11 @@ const journeyDemo = (() => {
         ${nodes.map((node, index) => nodeMarkup(node, index, positions)).join("")}
         <g class="journey-part journey-note" data-step="${nodes.length + 1}">
           <g class="journey-node">
-            <rect x="${x}" y="${y}" width="330" height="48" rx="10"></rect>
-            <circle cx="${x + 24}" cy="${y + 24}" r="10"></circle>
-            <text class="journey-note-mark" x="${x + 24}" y="${y + 24}">!</text>
-            <text class="journey-note-title" x="${x + 46}" y="${y + 17}">Ponto de atrito</text>
-            <text x="${x + 46}" y="${y + 33}">Sem horário livre, a Ana pode desistir aqui.</text>
+            <rect x="${x}" y="${y}" width="330" height="40" rx="10"></rect>
+            <circle cx="${x + 24}" cy="${y + 20}" r="10"></circle>
+            <text class="journey-note-mark" x="${x + 24}" y="${y + 20}">!</text>
+            <text class="journey-note-title" x="${x + 46}" y="${y + 13}">Ponto de atrito</text>
+            <text x="${x + 46}" y="${y + 28}">Sem horário livre, a Ana pode desistir aqui.</text>
           </g>
         </g>
       </svg>`;
