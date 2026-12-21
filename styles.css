@@ -1060,6 +1060,12 @@ a:focus-visible {
 .ai-flowchart path.ai-fc-decision {
   stroke: #d97757;
 }
+.ai-flowchart rect.ai-fc-terminator {
+  fill: var(--text);
+}
+.ai-flowchart rect.ai-fc-terminator + text {
+  fill: var(--card);
+}
 .ai-flowchart text {
   fill: var(--text);
   font-size: 11px;

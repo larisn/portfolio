@@ -800,37 +800,42 @@
                 </div>
                 <div class="ai-bubble ai-response">
                   <span class="ai-label">Claude</span>
-                  <svg class="ai-flowchart" viewBox="0 0 360 150" role="img" aria-label="Fluxograma de exemplo">
+                  <svg class="ai-flowchart" viewBox="0 0 420 170" role="img" aria-label="Fluxograma de exemplo">
                     <defs>
                       <marker id="ai-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
                         <path class="ai-fc-arrowhead" d="M0 0 L8 4 L0 8 Z"></path>
                       </marker>
                     </defs>
                     <g class="ai-fc ai-fc-1">
-                      <rect x="8" y="58" width="74" height="34" rx="17"></rect>
-                      <text x="45" y="75">Início</text>
+                      <rect class="ai-fc-terminator" x="8" y="27" width="74" height="26" rx="13"></rect>
+                      <text x="45" y="40">Início</text>
+                      <line x1="82" y1="40" x2="100" y2="40" marker-end="url(#ai-arrowhead)"></line>
+                      <rect x="100" y="27" width="92" height="26" rx="4"></rect>
+                      <text x="146" y="40">Acessa a conta</text>
                     </g>
                     <g class="ai-fc ai-fc-2">
-                      <line x1="82" y1="75" x2="104" y2="75" marker-end="url(#ai-arrowhead)"></line>
-                      <rect x="104" y="58" width="92" height="34" rx="8"></rect>
-                      <text x="150" y="75">Escolhe opção</text>
+                      <line x1="192" y1="40" x2="210" y2="40" marker-end="url(#ai-arrowhead)"></line>
+                      <path class="ai-fc-decision" d="M262 14 L314 40 L262 66 L210 40 Z"></path>
+                      <text x="262" y="34">Já tem</text>
+                      <text x="262" y="48">cadastro?</text>
                     </g>
                     <g class="ai-fc ai-fc-3">
-                      <line x1="196" y1="75" x2="200" y2="75" marker-end="url(#ai-arrowhead)"></line>
-                      <path class="ai-fc-decision" d="M236 50 L272 75 L236 100 L200 75 Z"></path>
-                      <text x="236" y="75">Disponível?</text>
+                      <line x1="314" y1="40" x2="330" y2="40" marker-end="url(#ai-arrowhead)"></line>
+                      <text class="ai-fc-label" x="322" y="30">Sim</text>
+                      <rect x="330" y="27" width="84" height="26" rx="4"></rect>
+                      <text x="372" y="40">Escolhe plano</text>
                     </g>
                     <g class="ai-fc ai-fc-4">
-                      <path class="ai-fc-edge" d="M272 75 H313 V50" marker-end="url(#ai-arrowhead)"></path>
-                      <text class="ai-fc-label" x="284" y="69">Sim</text>
-                      <rect x="274" y="18" width="78" height="30" rx="8"></rect>
-                      <text x="313" y="33">Confirma</text>
+                      <line x1="372" y1="53" x2="372" y2="116" marker-end="url(#ai-arrowhead)"></line>
+                      <rect class="ai-fc-terminator" x="330" y="116" width="84" height="26" rx="13"></rect>
+                      <text x="372" y="129">Fim</text>
                     </g>
                     <g class="ai-fc ai-fc-5">
-                      <path class="ai-fc-edge" d="M236 100 V117 H274" marker-end="url(#ai-arrowhead)"></path>
-                      <text class="ai-fc-label" x="246" y="110">Não</text>
-                      <rect x="274" y="102" width="78" height="30" rx="8"></rect>
-                      <text x="313" y="117">Ajusta</text>
+                      <line x1="262" y1="66" x2="262" y2="116" marker-end="url(#ai-arrowhead)"></line>
+                      <text class="ai-fc-label" x="270" y="92">Não</text>
+                      <rect x="210" y="116" width="104" height="26" rx="4"></rect>
+                      <text x="262" y="129">Cria cadastro</text>
+                      <path class="ai-fc-edge" d="M210 129 H146 V53" marker-end="url(#ai-arrowhead)"></path>
                     </g>
                   </svg>
                   </div>
