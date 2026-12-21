@@ -796,16 +796,43 @@
               <div class="ai-window-body">
                 <div class="ai-bubble ai-prompt">
                   <span class="ai-label">Prompt</span>
-                  <span class="ai-typed">Mapeie a jornada de onboarding de um novo cliente<i class="ai-caret"></i></span>
+                  <span class="ai-typed">Gere um fluxograma da jornada desse tipo de usuário<i class="ai-caret"></i></span>
                 </div>
                 <div class="ai-bubble ai-response">
                   <span class="ai-label">Claude</span>
-                  <div class="ai-steps">
-                    <span class="ai-step ai-step-1">Cadastro</span>
-                    <i class="ai-arrow ai-arrow-1"></i>
-                    <span class="ai-step ai-step-2">Dados da empresa</span>
-                    <i class="ai-arrow ai-arrow-2"></i>
-                    <span class="ai-step ai-step-3">Primeiro pedido</span>
+                  <svg class="ai-flowchart" viewBox="0 0 360 150" role="img" aria-label="Fluxograma de exemplo">
+                    <defs>
+                      <marker id="ai-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                        <path class="ai-fc-arrowhead" d="M0 0 L8 4 L0 8 Z"></path>
+                      </marker>
+                    </defs>
+                    <g class="ai-fc ai-fc-1">
+                      <rect x="8" y="58" width="74" height="34" rx="17"></rect>
+                      <text x="45" y="75">Início</text>
+                    </g>
+                    <g class="ai-fc ai-fc-2">
+                      <line x1="82" y1="75" x2="104" y2="75" marker-end="url(#ai-arrowhead)"></line>
+                      <rect x="104" y="58" width="92" height="34" rx="8"></rect>
+                      <text x="150" y="75">Escolhe opção</text>
+                    </g>
+                    <g class="ai-fc ai-fc-3">
+                      <line x1="196" y1="75" x2="200" y2="75" marker-end="url(#ai-arrowhead)"></line>
+                      <path class="ai-fc-decision" d="M236 50 L272 75 L236 100 L200 75 Z"></path>
+                      <text x="236" y="75">Disponível?</text>
+                    </g>
+                    <g class="ai-fc ai-fc-4">
+                      <path class="ai-fc-edge" d="M272 75 H313 V50" marker-end="url(#ai-arrowhead)"></path>
+                      <text class="ai-fc-label" x="284" y="69">Sim</text>
+                      <rect x="274" y="18" width="78" height="30" rx="8"></rect>
+                      <text x="313" y="33">Confirma</text>
+                    </g>
+                    <g class="ai-fc ai-fc-5">
+                      <path class="ai-fc-edge" d="M236 100 V117 H274" marker-end="url(#ai-arrowhead)"></path>
+                      <text class="ai-fc-label" x="246" y="110">Não</text>
+                      <rect x="274" y="102" width="78" height="30" rx="8"></rect>
+                      <text x="313" y="117">Ajusta</text>
+                    </g>
+                  </svg>
                   </div>
                 </div>
               </div>

@@ -966,22 +966,14 @@ a:focus-visible {
   background: #0a0a0b;
 }
 .ai-flow {
-  aspect-ratio: 16/7.6;
+  aspect-ratio: auto;
 }
-@media (max-width: 860px) {
-  .ai-flow {
-    aspect-ratio: auto;
-  }
-  .ai-flow .ai-flow-stage {
-    position: relative;
-    padding: 18px 14px;
-  }
-}
-.ai-flow-stage {
+.ai-flow .ai-flow-stage {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(20px, 4vw, 40px);
+  padding: clamp(28px, 4vw, 44px);
 }
 .ai-window {
   width: min(620px, 100%);
@@ -1042,7 +1034,7 @@ a:focus-visible {
   display: inline-block;
   font-size: 15px;
   color: var(--text);
-  animation: ai-type 5s steps(24, end) infinite;
+  animation: ai-type 5s steps(52, end) infinite;
 }
 .ai-caret {
   display: inline-block;
@@ -1053,35 +1045,50 @@ a:focus-visible {
   background: var(--text);
   animation: ai-blink 0.5s steps(2) infinite;
 }
-.ai-steps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.ai-step {
-  padding: 7px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 13px;
-  color: var(--text);
-  background: var(--card);
-  opacity: 0;
-}
-.ai-arrow {
+.ai-flowchart {
   display: block;
-  width: 22px;
-  height: 1px;
-  background: var(--text-muted);
-  transform-origin: left;
-  transform: scaleX(0);
-  opacity: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
-.ai-step-1 { animation: ai-step-1 5s ease-out infinite; }
-.ai-step-2 { animation: ai-step-2 5s ease-out infinite; }
-.ai-step-3 { animation: ai-step-3 5s ease-out infinite; }
-.ai-arrow-1 { animation: ai-arrow-1 5s ease-out infinite; }
-.ai-arrow-2 { animation: ai-arrow-2 5s ease-out infinite; }
+.ai-flowchart rect,
+.ai-flowchart path.ai-fc-decision {
+  fill: var(--card);
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+.ai-flowchart path.ai-fc-decision {
+  stroke: #d97757;
+}
+.ai-flowchart text {
+  fill: var(--text);
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.ai-flowchart text.ai-fc-label {
+  fill: var(--text-muted);
+  font-size: 10px;
+}
+.ai-flowchart line,
+.ai-flowchart path.ai-fc-edge {
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+  fill: none;
+}
+.ai-fc-arrowhead {
+  fill: var(--text-muted);
+}
+.ai-fc {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ai-fc-1 { animation: ai-fc-1 5s ease-out infinite; }
+.ai-fc-2 { animation: ai-fc-2 5s ease-out infinite; }
+.ai-fc-3 { animation: ai-fc-3 5s ease-out infinite; }
+.ai-fc-4 { animation: ai-fc-4 5s ease-out infinite; }
+.ai-fc-5 { animation: ai-fc-5 5s ease-out infinite; }
 @keyframes ai-type {
   0%, 8% { clip-path: inset(0 100% 0 0); }
   40%, 90% { clip-path: inset(0 0 0 0); }
@@ -1100,37 +1107,42 @@ a:focus-visible {
   48%, 90% { opacity: 1; transform: none; }
   96%, 100% { opacity: 0; }
 }
-@keyframes ai-step-1 {
+@keyframes ai-fc-1 {
   0%, 50% { opacity: 0; transform: translateY(6px); }
   56%, 90% { opacity: 1; transform: none; }
   96%, 100% { opacity: 0; }
 }
-@keyframes ai-step-2 {
-  0%, 60% { opacity: 0; transform: translateY(6px); }
-  66%, 90% { opacity: 1; transform: none; }
+@keyframes ai-fc-2 {
+  0%, 58% { opacity: 0; transform: translateY(6px); }
+  64%, 90% { opacity: 1; transform: none; }
   96%, 100% { opacity: 0; }
 }
-@keyframes ai-step-3 {
-  0%, 70% { opacity: 0; transform: translateY(6px); }
-  76%, 90% { opacity: 1; transform: none; }
+@keyframes ai-fc-3 {
+  0%, 66% { opacity: 0; transform: translateY(6px); }
+  72%, 90% { opacity: 1; transform: none; }
   96%, 100% { opacity: 0; }
 }
-@keyframes ai-arrow-1 {
-  0%, 54% { transform: scaleX(0); opacity: 0; }
-  58% { opacity: 1; }
-  64%, 90% { transform: scaleX(1); opacity: 1; }
-  96%, 100% { transform: scaleX(0); opacity: 0; }
+@keyframes ai-fc-4 {
+  0%, 74% { opacity: 0; transform: translateY(6px); }
+  80%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
 }
-@keyframes ai-arrow-2 {
-  0%, 64% { transform: scaleX(0); opacity: 0; }
-  68% { opacity: 1; }
-  74%, 90% { transform: scaleX(1); opacity: 1; }
-  96%, 100% { transform: scaleX(0); opacity: 0; }
+@keyframes ai-fc-5 {
+  0%, 82% { opacity: 0; transform: translateY(6px); }
+  88%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+@media (max-width: 860px) {
+  .ai-flow {
+    aspect-ratio: auto;
+  }
+  .ai-flow .ai-flow-stage {
+    padding: 18px 14px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ai-bubble,
-  .ai-step,
-  .ai-arrow,
+  .ai-fc,
   .ai-typed,
   .ai-caret {
     animation: none;
@@ -1138,9 +1150,6 @@ a:focus-visible {
     transform: none;
     clip-path: none;
     visibility: visible;
-  }
-  .ai-arrow {
-    transform: scaleX(1);
   }
 }
 .code-layer {
