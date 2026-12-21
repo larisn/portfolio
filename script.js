@@ -265,7 +265,7 @@ function setupHorizontalScroll() {
   const trackEnd = track.querySelector(".track-end");
   const covers = [...document.querySelectorAll("#cases .case-cover")];
   const COVER_DESIGN_HEIGHT = 340;
-  const MIN_COVER_HEIGHT = 220;
+  const MIN_COVER_HEIGHT = 190;
 
   // Short covers scale their content down instead of cropping it.
   const fitCovers = () => {
