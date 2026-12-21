@@ -33,14 +33,14 @@ const journeyDemo = (() => {
 
   const layouts = {
     wide: {
-      size: [560, 324],
-      note: [7, 283],
+      size: [640, 370],
+      note: [7, 329],
       positions: {
-        open: [82, 20], view: [280, 20], change: [478, 20],
-        support: [82, 94], call: [280, 94], deadline: [478, 94],
-        waitlist: [82, 170], slot: [280, 170], day: [478, 170],
-        notice: [82, 246], confirm: [280, 246], receipt: [478, 246],
-        done: [478, 304],
+        open: [82, 20], view: [320, 20], change: [558, 20],
+        support: [82, 104], call: [320, 104], deadline: [558, 104],
+        waitlist: [82, 194], slot: [320, 194], day: [558, 194],
+        notice: [82, 282], confirm: [320, 282], receipt: [558, 282],
+        done: [558, 350],
       },
     },
     narrow: {
