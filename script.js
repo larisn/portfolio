@@ -302,9 +302,10 @@ function setupHorizontalScroll() {
 
     // On short screens, pin the section so the covers keep a small gap from the top.
     if (pinWrapper.offsetHeight > window.innerHeight) {
+      const header = section.querySelector(".section-header");
       const alignCoversToTop = () => {
-        const coverOffset = covers[0].getBoundingClientRect().top - pinWrapper.getBoundingClientRect().top;
-        pinTop = Math.min(0, TOP_GAP - coverOffset);
+        const headerOffset = header.getBoundingClientRect().top - pinWrapper.getBoundingClientRect().top;
+        pinTop = Math.min(0, TOP_GAP - headerOffset);
       };
       alignCoversToTop();
       if (pinTop + pinWrapper.offsetHeight > window.innerHeight + 2) {
