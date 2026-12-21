@@ -265,8 +265,7 @@ function setupHorizontalScroll() {
   const trackEnd = track.querySelector(".track-end");
   const covers = [...document.querySelectorAll("#cases .case-cover")];
   const COVER_DESIGN_HEIGHT = 340;
-  const TOP_GAP = 24;
-  let pinTop = 0;
+  const MIN_COVER_HEIGHT = 220;
 
   // Short covers scale their content down instead of cropping it.
   const fitCovers = () => {
@@ -284,7 +283,7 @@ function setupHorizontalScroll() {
   const updateTrackPosition = () => {
     if (isMobileLayout()) return;
     const maxOffset = scrollableWidth();
-    const progress = clamp((pinTop - section.getBoundingClientRect().top) / (maxOffset || 1), 0, 1);
+    const progress = clamp(-section.getBoundingClientRect().top / (maxOffset || 1), 0, 1);
     // Round to whole device pixels so text stays sharp.
     const offset = Math.round(progress * maxOffset * window.devicePixelRatio) / window.devicePixelRatio;
     track.style.transform = `translateX(${-offset}px)`;
@@ -293,35 +292,33 @@ function setupHorizontalScroll() {
   const updateLayout = () => {
     if (isMobileLayout()) {
       section.style.height = "";
-      pinWrapper.style.top = "";
+      section.style.removeProperty("--case-cover-height");
+      fitCovers();
       return;
     }
 
     section.classList.remove("is-compact");
-    pinTop = 0;
+    section.style.removeProperty("--case-cover-height");
 
-    // On short screens, pin the section so the covers keep a small gap from the top.
-    if (pinWrapper.offsetHeight > window.innerHeight) {
-      const header = section.querySelector(".section-header");
-      const alignCoversToTop = () => {
-        const headerOffset = header.getBoundingClientRect().top - pinWrapper.getBoundingClientRect().top;
-        pinTop = Math.min(0, TOP_GAP - headerOffset);
-      };
-      alignCoversToTop();
-      if (pinTop + pinWrapper.offsetHeight > window.innerHeight + 2) {
-        section.classList.add("is-compact");
-        alignCoversToTop();
-      }
+    // On short screens, shrink the covers so the header and the case details fit together.
+    const overflow = () => pinWrapper.offsetHeight - window.innerHeight;
+    const shrinkCovers = () => {
+      const height = Math.max(MIN_COVER_HEIGHT, covers[0].clientHeight - overflow());
+      section.style.setProperty("--case-cover-height", `${height}px`);
+    };
+    if (overflow() > 0) shrinkCovers();
+    if (overflow() > 0) {
+      section.classList.add("is-compact");
+      section.style.removeProperty("--case-cover-height");
+      if (overflow() > 0) shrinkCovers();
     }
+    fitCovers();
 
-    pinWrapper.style.top = `${pinTop}px`;
     section.style.height = `${scrollableWidth() + pinWrapper.offsetHeight}px`;
     updateTrackPosition();
   };
 
-  fitCovers();
   updateLayout();
-  window.addEventListener("resize", fitCovers);
   window.addEventListener("resize", updateLayout);
   window.addEventListener("scroll", updateTrackPosition, { passive: true });
   new ResizeObserver(updateLayout).observe(track);
@@ -343,6 +340,21 @@ function setupLogsPreview() {
   };
   fit();
   window.addEventListener("resize", fit);
+}
+
+function setupJourneyDemo() {
+  const stage = document.getElementById("journey-demo");
+  stage.innerHTML = journeyDemo.markup;
+  if (prefersReducedMotion) return;
+  let runId = 0;
+
+  new IntersectionObserver(
+    ([entry]) => {
+      const currentRun = ++runId;
+      if (entry.isIntersecting) journeyDemo.animate(stage, () => currentRun === runId);
+    },
+    { threshold: 0.25 },
+  ).observe(stage);
 }
 
 // A lens that follows the pointer and reveals the code behind the interface.
@@ -576,6 +588,7 @@ runWhenPresent(".logs-screen", setupLogsPreview);
 runWhenPresent(".before-flow", setupManualFlowAnimation);
 runWhenPresent(".dce-figure", setupDeclarationDemo);
 runWhenPresent("#prototype", setupCodeLens);
+runWhenPresent("#journey-demo", setupJourneyDemo);
 runWhenPresent("#practice", setupHorizontalScroll);
 runWhenPresent("#cases", setupCaseAnimations);
 runWhenPresent("#timeline", setupScrollHighlights);
