@@ -942,6 +942,9 @@ a:focus-visible {
   margin-top: clamp(64px, 7vw, 104px);
   margin-bottom: clamp(0px, 2vw, 32px);
 }
+.prototype + .prototype {
+  margin-top: clamp(88px, 10vw, 152px);
+}
 .prototype.is-top-aligned {
   align-items: start;
 }
@@ -1368,7 +1371,12 @@ a:focus-visible {
   width: max-content;
 }
 .marquee-row.is-running {
-  animation: marquee-scroll 95s linear 2s infinite;
+  animation: marquee-scroll 95s linear infinite;
+}
+@media (max-width: 760px) {
+  .marquee-row.is-running {
+    animation-delay: -16s;
+  }
 }
 .marquee:hover .marquee-row {
   animation-play-state: paused;

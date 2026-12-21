@@ -476,18 +476,9 @@ function setupScrollHighlights() {
 
 function setupMarquee() {
   const row = document.getElementById("tech-marquee");
-  const marquee = row.parentElement;
-
-  new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) row.classList.add("is-running");
-    },
-    { rootMargin: "0px 0px -30% 0px" },
-  ).observe(marquee);
-
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) row.classList.remove("is-running");
-  }).observe(marquee);
+  new IntersectionObserver(([entry]) => row.classList.toggle("is-running", entry.isIntersecting)).observe(
+    row.parentElement,
+  );
 }
 
 function setupThemeToggle() {
