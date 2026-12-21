@@ -965,6 +965,18 @@ a:focus-visible {
   aspect-ratio: 16/7.6;
   background: #0a0a0b;
 }
+.ai-flow {
+  aspect-ratio: 16/7.6;
+}
+@media (max-width: 860px) {
+  .ai-flow {
+    aspect-ratio: auto;
+  }
+  .ai-flow .ai-flow-stage {
+    position: relative;
+    padding: 18px 14px;
+  }
+}
 .ai-flow-stage {
   display: flex;
   align-items: center;
@@ -997,27 +1009,27 @@ a:focus-visible {
 .ai-window-body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   padding: clamp(16px, 2.6vw, 26px);
 }
 .ai-bubble {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 86%;
-  padding: 18px 20px;
+  padding: 16px 18px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--card);
-  opacity: 0;
+  background: var(--surface);
 }
 .ai-prompt {
+  width: 88%;
   align-self: flex-end;
-  animation: ai-prompt-in 5.5s ease-in-out infinite;
+  animation: ai-prompt-in 5s ease-out infinite;
 }
 .ai-response {
+  width: 92%;
   align-self: flex-start;
-  animation: ai-response-in 5.5s ease-in-out infinite;
+  animation: ai-response-in 5s ease-out infinite;
 }
 .ai-label {
   font-size: 12px;
@@ -1026,39 +1038,109 @@ a:focus-visible {
 .ai-response .ai-label {
   color: #d97757;
 }
-.ai-line {
+.ai-typed {
+  display: inline-block;
+  font-size: 15px;
+  color: var(--text);
+  animation: ai-type 5s steps(24, end) infinite;
+}
+.ai-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--text);
+  animation: ai-blink 0.5s steps(2) infinite;
+}
+.ai-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ai-step {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--card);
+  opacity: 0;
+}
+.ai-arrow {
   display: block;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--border);
-}
-.ai-line.is-short {
-  width: 60%;
-}
-.ai-response .ai-line {
+  width: 22px;
+  height: 1px;
+  background: var(--text-muted);
   transform-origin: left;
-  animation: ai-line-grow 5.5s ease-out infinite;
+  transform: scaleX(0);
+  opacity: 0;
+}
+.ai-step-1 { animation: ai-step-1 5s ease-out infinite; }
+.ai-step-2 { animation: ai-step-2 5s ease-out infinite; }
+.ai-step-3 { animation: ai-step-3 5s ease-out infinite; }
+.ai-arrow-1 { animation: ai-arrow-1 5s ease-out infinite; }
+.ai-arrow-2 { animation: ai-arrow-2 5s ease-out infinite; }
+@keyframes ai-type {
+  0%, 8% { clip-path: inset(0 100% 0 0); }
+  40%, 90% { clip-path: inset(0 0 0 0); }
+  96%, 100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes ai-blink {
+  to { visibility: hidden; }
 }
 @keyframes ai-prompt-in {
-  0% { opacity: 0; transform: translateY(10px); }
-  10%, 70% { opacity: 1; transform: none; }
-  85%, 100% { opacity: 0; }
+  0%, 2% { opacity: 0; transform: translateY(8px); }
+  8%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
 }
 @keyframes ai-response-in {
-  0%, 35% { opacity: 0; transform: translateY(10px); }
-  50%, 85% { opacity: 1; transform: none; }
-  100% { opacity: 0; }
+  0%, 42% { opacity: 0; transform: translateY(8px); }
+  48%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
 }
-@keyframes ai-line-grow {
-  0%, 40% { transform: scaleX(0); }
-  60%, 100% { transform: scaleX(1); }
+@keyframes ai-step-1 {
+  0%, 50% { opacity: 0; transform: translateY(6px); }
+  56%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes ai-step-2 {
+  0%, 60% { opacity: 0; transform: translateY(6px); }
+  66%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes ai-step-3 {
+  0%, 70% { opacity: 0; transform: translateY(6px); }
+  76%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes ai-arrow-1 {
+  0%, 54% { transform: scaleX(0); opacity: 0; }
+  58% { opacity: 1; }
+  64%, 90% { transform: scaleX(1); opacity: 1; }
+  96%, 100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes ai-arrow-2 {
+  0%, 64% { transform: scaleX(0); opacity: 0; }
+  68% { opacity: 1; }
+  74%, 90% { transform: scaleX(1); opacity: 1; }
+  96%, 100% { transform: scaleX(0); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ai-bubble,
-  .ai-response .ai-line {
+  .ai-step,
+  .ai-arrow,
+  .ai-typed,
+  .ai-caret {
     animation: none;
     opacity: 1;
     transform: none;
+    clip-path: none;
+    visibility: visible;
+  }
+  .ai-arrow {
+    transform: scaleX(1);
   }
 }
 .code-layer {
