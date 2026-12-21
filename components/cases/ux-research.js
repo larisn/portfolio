@@ -46,7 +46,7 @@ caseComponents.research = {
     <dl class="case-details">
       <dt>Desafio</dt>
       <dd>
-        Feedbacks de 18 clientes B2B dispersos entre pesquisas, apresentações e treinamentos.
+        Feedbacks de clientes B2B dispersos entre pesquisas, apresentações e treinamentos.
       </dd>
       <dt>Resultado</dt>
       <dd>
