@@ -47,8 +47,7 @@ caseComponents.webhooks = {
       </dd>
       <dt>Resultado</dt>
       <dd>
-        Produto de consulta de status, visualização do log, tipo de execução e reenvio do
-        webhook, levado para produção.
+        A consulta de logs foi para produção, com status, visualização do log e tipo de execução.
       </dd>
     </dl>
     <ul class="case-tags">
